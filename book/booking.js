@@ -944,20 +944,21 @@
             for (const p of state.photos) photos.push(await fileToBase64(p.file));
 
             const payload = Object.assign({ requestId: state.tempId }, details, { photos: photos });
+            // Where the visit came from (see visitSource). Kept out of
+            // `details`, so it never decides whether a retry is the same
+            // booking.
+            const lead = visitSource();
+            if (lead) payload.lead = lead;
 
-            let res;
-            try {
-                res = await fetch(BOOKING_ENDPOINT, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload),
-                    credentials: 'omit',
-                    cache: 'no-store'
-                });
-            } catch (err) {
-                const netErr = new Error('Could not reach the booking service');
-                netErr.code = 'network';
-                throw netErr;
+            let res = await postBooking(payload);
+            // The booking server is deployed on its own (from Cloud Shell),
+            // and one from before lead sources refuses any field it does not
+            // know, with 400. Nothing is saved on a 400, so the booking goes
+            // again without it: a booking is never lost over where it came
+            // from.
+            if (res.status === 400 && payload.lead) {
+                delete payload.lead;
+                res = await postBooking(payload);
             }
             let answer = null;
             try { answer = await res.json(); } catch (err) { /* not JSON: handled below */ }
@@ -998,6 +999,43 @@
         } finally {
             state.submitting = false;
             if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Request Booking'; }
+        }
+    }
+
+    // One POST of the booking to the booking function.
+    async function postBooking(payload) {
+        try {
+            return await fetch(BOOKING_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+                credentials: 'omit',
+                cache: 'no-store'
+            });
+        } catch (err) {
+            const netErr = new Error('Could not reach the booking service');
+            netErr.code = 'network';
+            throw netErr;
+        }
+    }
+
+    // Where this visit came from, saved with the booking so the dashboard
+    // can show which channels bring bookings in: the channel ('search',
+    // 'ai', 'gbp'...), the first page of the visit, the site that sent the
+    // visitor (host name only) and any utm_ tags. Worked out by
+    // js/cookies.js, which only remembers the visit's first page once the
+    // visitor has accepted analytics; otherwise it is what this page alone
+    // can see. null if cookies.js is not there.
+    const LEAD_KEYS = ['channel', 'landingPage', 'previousPage', 'referrer', 'utmSource', 'utmMedium', 'utmCampaign'];
+    function visitSource() {
+        try {
+            const s = typeof window.onlinefixVisitSource === 'function' ? window.onlinefixVisitSource() : null;
+            if (!s || typeof s !== 'object') return null;
+            const lead = {};
+            LEAD_KEYS.forEach((k) => { lead[k] = typeof s[k] === 'string' ? s[k] : ''; });
+            return lead.channel ? lead : null;
+        } catch (err) {
+            return null;
         }
     }
 

@@ -28,6 +28,16 @@ each booking here as JSON, photos included. The function:
   and each day's bookings at most once in 10 seconds per running instance,
   and the booking page can be that far behind the dashboard.
 
+- saves where the visit came from, when the page sends it (`lead`, worked
+  out by `js/cookies.js`), on the booking as `leadSource`: the channel
+  (`search`, `ai`, `gbp`, `social`, `direct`...), the first page of the
+  visit, the referring site's host name and any `utm_` tags. It is optional
+  and checked loosely: a bad or missing value is dropped and the booking
+  still goes through (see `readLead` in `index.js`). The booking page sends
+  the booking again without it if this function refuses it with `400`, so
+  the page keeps working with a copy of this function deployed before
+  `lead` existed; such bookings just have no `leadSource`.
+
 Visitors cannot write to Firestore or Storage directly any more:
 `firestore.rules` and `storage.rules` allow bookings, booking photos and mail
 to staff only. The wording of the shop's notice lives in `index.js`.
