@@ -677,6 +677,50 @@
             return String(b.id || '').slice(-6).toUpperCase();
         }
 
+        /* Where an online booking's visit came from: leadSource, saved by
+           the booking function (server/submit-booking, readLead) from what
+           js/cookies.js worked out on the customer's visit. Older bookings,
+           and in-store jobs, have none. Booking it in copies it onto the
+           job (bookInBooking), so jobs and money can be counted by source. */
+        const LEAD_CHANNELS = {
+            search: 'Search engine',
+            gbp: 'Google Business Profile or Maps',
+            ai: 'AI assistant',
+            social: 'Social media',
+            email: 'Email',
+            paid: 'Paid ad',
+            campaign: 'Tagged link',
+            referral: 'Another website',
+            direct: 'Direct (typed in, bookmark or app)',
+            internal: "Not known (came via the site's own pages)"
+        };
+
+        function leadSourceOf(record) {
+            const lead = record && record.leadSource;
+            return lead && typeof lead === 'object' && LEAD_CHANNELS[lead.channel] ? lead : null;
+        }
+
+        // "AI assistant (chatgpt.com)", or '' when there is no lead source.
+        function leadChannelText(lead) {
+            if (!lead) return '';
+            return LEAD_CHANNELS[lead.channel] + (lead.referrer ? ` (${lead.referrer})` : '');
+        }
+
+        // "google / organic / gbp", or ''.
+        function leadTagText(lead) {
+            return lead ? [lead.utmSource, lead.utmMedium, lead.utmCampaign].filter(Boolean).join(' / ') : '';
+        }
+
+        // Everything on one line, for the job screen.
+        function leadSourceText(lead) {
+            if (!lead) return '';
+            const bits = [leadChannelText(lead)];
+            if (leadTagText(lead)) bits.push('link tag ' + leadTagText(lead));
+            if (lead.landingPage) bits.push('first page ' + lead.landingPage);
+            if (lead.previousPage) bits.push('booked from ' + lead.previousPage);
+            return bits.join(', ');
+        }
+
         function updateBookingsBadge() {
             const badge = document.getElementById('nav-bookings-badge');
             if (!badge) return;
@@ -1196,6 +1240,13 @@
                 ? `<div><span>Confirmation email</span>Sent ${escapeHTML(emailedAt)}${emailedTo ? ' to ' + escapeHTML(emailedTo) : ''}</div>` : '';
             const missedFact = missedAt
                 ? `<div><span>Missed appointment email</span>Sent ${escapeHTML(missedAt)}${missedTo ? ' to ' + escapeHTML(missedTo) : ''}</div>` : '';
+            const lead = leadSourceOf(booking);
+            const leadFacts = lead ? [
+                `<div><span>Came from</span>${escapeHTML(leadChannelText(lead))}</div>`,
+                leadTagText(lead) ? `<div><span>Link tag</span>${escapeHTML(leadTagText(lead))}</div>` : '',
+                lead.landingPage ? `<div><span>First page seen</span>${escapeHTML(lead.landingPage)}</div>` : '',
+                lead.previousPage ? `<div><span>Page before booking</span>${escapeHTML(lead.previousPage)}</div>` : ''
+            ].join('') : '';
 
             const modal = document.createElement('div');
             modal.className = 'modal show';
@@ -1243,6 +1294,7 @@
                                     <div><span>Requested</span>${escapeHTML(formatBookingTime(booking.createdAt))}</div>
                                     ${confirmationFact}
                                     ${missedFact}
+                                    ${leadFacts}
                                 </div>
                             </div>
                             <!-- The form, as the box used to open. -->
@@ -2357,6 +2409,7 @@
                 deviceCategory: form.category,
                 bookingId: booking.id,
                 bookingPhotoPaths: Array.isArray(booking.photoPaths) ? booking.photoPaths : [],
+                leadSource: leadSourceOf(booking),
                 customerId: ''
             };
 
@@ -2366,6 +2419,7 @@
                 if (!data || data.deleted === true || data.status === 'removed') throw new Error('this booking has been removed.');
                 if (data.status === 'booked' || data.linkedRepairId) throw new Error('this booking is already booked in.');
                 repair.bookingPhotoPaths = Array.isArray(data.photoPaths) ? data.photoPaths : [];
+                repair.leadSource = leadSourceOf(data);
                 tx.set(repairRef, repair);
                 tx.update(bookingRef, {
                     ...bookingEdits(form),
@@ -2791,6 +2845,7 @@
                             ${repair.estimatedCompletion ? `<p><strong>Est. Completion:</strong> <span style="color: var(--text-muted);">${new Date(repair.estimatedCompletion.seconds * 1000).toLocaleDateString('en-GB')}</span></p>` : ''}
                             ${repair.estimatedCost ? `<p><strong>Est. Cost:</strong> <span style="color: var(--text-muted);">£${escapeHTML(repair.estimatedCost)}</span></p>` : ''}
                             ${repair.additionalNotes ? `<p><strong>Notes:</strong> <span style="color: var(--text-muted);">${escapeHTML(repair.additionalNotes)}</span></p>` : ''}
+                            ${leadSourceOf(repair) ? `<p><strong>Came from:</strong> <span style="color: var(--text-muted);">${escapeHTML(leadSourceText(leadSourceOf(repair)))}</span></p>` : ''}
                             ${Array.isArray(repair.bookingPhotoPaths) && repair.bookingPhotoPaths.length ? `
                                 <!-- Photos the customer sent with an online
                                      booking. They stay private: the job's own
@@ -4880,7 +4935,8 @@
                 return;
             }
 
-            const csvHeader = ['Repair ID', 'Customer Name', 'Phone', 'Email', 'Device Type', 'Brand', 'Model', 'Issue', 'Status', 'Date Received', 'Est. Completion', 'Est. Cost'];
+            const csvHeader = ['Repair ID', 'Customer Name', 'Phone', 'Email', 'Device Type', 'Brand', 'Model', 'Issue', 'Status', 'Date Received', 'Est. Completion', 'Est. Cost',
+                'Booked via', 'Came from', 'Referring site', 'Link tag', 'First page seen'];
             const csvRows = data.map(r => [
                 r.repairId || '',
                 r.customerName || '',
@@ -4893,7 +4949,12 @@
                 statusConfig[r.currentStatus]?.label || r.currentStatus || '',
                 r.dateReceived ? new Date(r.dateReceived.seconds * 1000).toLocaleDateString('en-GB') : '',
                 r.estimatedCompletion ? new Date(r.estimatedCompletion.seconds * 1000).toLocaleDateString('en-GB') : '',
-                r.estimatedCost ? `£${r.estimatedCost}` : ''
+                r.estimatedCost ? `£${r.estimatedCost}` : '',
+                r.intakeChannel === 'online-booking' ? 'Online booking' : r.intakeChannel === 'in-store' ? 'In store' : '',
+                leadSourceOf(r) ? LEAD_CHANNELS[leadSourceOf(r).channel] : '',
+                leadSourceOf(r) ? leadSourceOf(r).referrer || '' : '',
+                leadTagText(leadSourceOf(r)),
+                leadSourceOf(r) ? leadSourceOf(r).landingPage || '' : ''
             ]);
 
             /* Two separate problems with writing a cell as "…".

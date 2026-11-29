@@ -155,6 +155,25 @@ async function fetchFromTicket(repairId) {
     }
 }
 
+// GA4: one repair_tracking_viewed event per visit to this page, not one
+// per 30-second refresh. window.gtag only exists once the visitor has
+// accepted analytics (js/cookies.js, loaded at the bottom of the page),
+// which is usually after the repair has loaded, so until then this waits
+// for cookies.js to say Analytics is ready. Rejected or never answered: it
+// never sends. No repair code goes with it: Analytics does not need to know
+// whose repair it was.
+let trackingViewReported = false;
+function reportTrackingView(data) {
+    if (trackingViewReported) return;
+    trackingViewReported = true;
+    const send = () => window.gtag('event', 'repair_tracking_viewed', {
+        repair_status: data.currentStatus || 'unknown',
+        device_type: data.deviceType || 'unknown'
+    });
+    if (typeof window.gtag === 'function') send();
+    else window.addEventListener('onlinefix:analytics-ready', send, { once: true });
+}
+
 // Load repair data
 async function loadRepairData(repairId) {
     try {
@@ -166,15 +185,7 @@ async function loadRepairData(repairId) {
         }
 
         displayRepairData(data);
-
-        // GA4: Track customer viewing their repair
-        if (typeof gtag === 'function') {
-            gtag('event', 'repair_tracking_viewed', {
-                repair_id: data.repairId || repairId,
-                repair_status: data.currentStatus,
-                device_type: data.deviceType || 'unknown'
-            });
-        }
+        reportTrackingView(data);
 
     } catch (error) {
         console.error('Error loading repair data:', error);

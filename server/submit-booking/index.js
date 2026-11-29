@@ -23,7 +23,11 @@
    (see heldTimes), and a booking for a time already taken is refused with
    409. Neither is counted against a visitor, so both work from a few
    seconds' memory of the database rather than reading it on every request
-   (see "A short memory"). */
+   (see "A short memory").
+
+   A booking may also carry `lead`, where the visit came from, saved as the
+   booking's leadSource (see readLead). It is optional and never a reason
+   to refuse a booking. */
 
 const crypto = require('node:crypto');
 const net = require('node:net');
@@ -150,6 +154,8 @@ const SHOP_INBOX = 'onlinerepairbooking@gmail.com';
 
 const FIELDS = ['requestId', 'category', 'brand', 'model', 'issue', 'date', 'time',
     'name', 'email', 'phone', 'photos'];
+// May be sent as well: where the visit came from (see readLead).
+const OPTIONAL_FIELDS = ['lead'];
 const CATEGORIES = ['phone', 'laptop', 'console', 'tablet', 'desktop', 'other'];
 const REQUEST_ID_RE = /^BK_[0-9A-F]{32}$/;
 // One plain address: no list, no display name ("Shop" <someone@else>). The
@@ -288,7 +294,8 @@ function logError(what, err) {
 function readBooking(body) {
     if (!body || typeof body !== 'object' || Array.isArray(body)) return null;
     const keys = Object.keys(body);
-    if (keys.length !== FIELDS.length || !keys.every(k => FIELDS.includes(k))) return null;
+    if (!FIELDS.every(k => keys.includes(k))) return null;
+    if (!keys.every(k => FIELDS.includes(k) || OPTIONAL_FIELDS.includes(k))) return null;
     for (const k of FIELDS) {
         // isWellFormed: no half of an emoji's surrogate pair on its own,
         // which Firestore refuses. Refused here, before anything is counted
@@ -333,7 +340,39 @@ function readBooking(body) {
     return {
         requestId, category, brand, date, time, jpegs,
         model: modelT, issue: issueT,
-        name: nameT, email: email.trim(), phone: phoneT
+        name: nameT, email: email.trim(), phone: phoneT,
+        lead: readLead(body.lead)
+    };
+}
+
+// ---- Where the visit came from ----------------------------------------------
+// The page sends `lead`, worked out by js/cookies.js (visitSourceHere and
+// channelFor there): the channel, the visit's first page and the page before
+// the booking page (paths only), the referring site's host name, and the
+// utm_ tags. It is saved on the booking as leadSource, for the dashboard.
+//
+// It never decides whether a booking is accepted: anything missing, of the
+// wrong type or shape, comes out as '' (or the whole of it as null), and the
+// booking goes ahead. Each value is held to the few characters cookies.js
+// leaves in it, so nothing else (a full address, an email) can be stored
+// here, and it is plain ASCII, which Firestore always takes.
+const LEAD_CHANNELS = ['ai', 'gbp', 'paid', 'email', 'social', 'campaign', 'search', 'referral', 'internal', 'direct'];
+const LEAD_PATH_RE = /^\/[A-Za-z0-9\/._~%+-]{0,99}$/;
+const LEAD_HOST_RE = /^[a-z0-9.-]{1,100}$/;
+const LEAD_TAG_RE = /^[a-z0-9 ._~+|:\/-]{1,60}$/;
+
+function readLead(lead) {
+    if (!lead || typeof lead !== 'object' || Array.isArray(lead)) return null;
+    if (!LEAD_CHANNELS.includes(lead.channel)) return null;
+    const pick = (key, re) => (typeof lead[key] === 'string' && re.test(lead[key]) ? lead[key] : '');
+    return {
+        channel: lead.channel,
+        landingPage: pick('landingPage', LEAD_PATH_RE),
+        previousPage: pick('previousPage', LEAD_PATH_RE),
+        referrer: pick('referrer', LEAD_HOST_RE),
+        utmSource: pick('utmSource', LEAD_TAG_RE),
+        utmMedium: pick('utmMedium', LEAD_TAG_RE),
+        utmCampaign: pick('utmCampaign', LEAD_TAG_RE)
     };
 }
 
@@ -649,8 +688,9 @@ async function writeBooking(b, now) {
     // The slots are the shop's hours, so the time picked is UK time.
     const preferredAt = ukTime(y, m, d, hh, mm);
 
-    // Exactly the shape the booking page used to write, which the dashboard
-    // reads. photos stays empty (staff open photos from photoPaths).
+    // The shape the booking page used to write, which the dashboard reads,
+    // plus leadSource (null when the page sent none, see readLead). photos
+    // stays empty (staff open photos from photoPaths).
     const doc = {
         createdAt: FieldValue.serverTimestamp(),
         status: 'pending',
@@ -664,7 +704,8 @@ async function writeBooking(b, now) {
         issue: b.issue,
         preferredAt: Timestamp.fromDate(preferredAt),
         photos: [],
-        photoPaths
+        photoPaths,
+        leadSource: b.lead
     };
 
     // The booking and its notice land together or not at all. create()
