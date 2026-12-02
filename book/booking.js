@@ -835,6 +835,13 @@
         if (field) field.classList.add('has-error');
     }
 
+    // Scrolls a message into view: on a phone the time slot message sits
+    // under a long list of times, out of sight.
+    function showErrorInView(key) {
+        const el = document.querySelector(`[data-error="${key}"]`);
+        if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
     function clearError(key) {
         const el = document.querySelector(`[data-error="${key}"]`);
         if (!el) return;
@@ -1027,6 +1034,7 @@
                 showStep(3);
                 renderTimeSlots(date);
                 showError('preferred-time', `Sorry, ${time} has just been booked by someone else. Please pick another time.`);
+                showErrorInView('preferred-time');
                 return;
             }
             if (err && err.code === 'closed') {
@@ -1039,7 +1047,8 @@
                 showStep(3);
                 await loadAvailability();
                 showError('preferred-time', 'Sorry, we can\'t take a drop-off at that time. '
-                    + 'Please pick another day or time.');
+                    + 'Please pick another day or time. Everything else you filled in is still here.');
+                showErrorInView('preferred-time');
                 return;
             }
             console.error('Booking submit failed:', err);
