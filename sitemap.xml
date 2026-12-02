@@ -92,7 +92,7 @@
   <!-- Online booking page - High priority, where customers book a drop-off -->
   <url>
     <loc>https://onlinefix.co.uk/book/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
