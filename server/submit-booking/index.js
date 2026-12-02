@@ -141,6 +141,17 @@ const HOLDING_STATUSES = ['confirmed', 'responded', 'booked'];
 // Minutes between drop-off times when availability/settings does not say
 // (DEFAULT_AVAILABILITY in book/booking.js).
 const DEFAULT_SLOT_MINUTES = 15;
+// The hours and notice the booking page uses while availability/settings
+// does not exist (DEFAULT_AVAILABILITY in book/booking.js): 7 days, 10:00
+// to 22:00, from an hour ahead. Once staff have saved hours on the
+// dashboard the doc exists and these are not used.
+const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+const DEFAULT_HOURS = Object.freeze(Object.fromEntries(DAY_KEYS.map(k =>
+    [k, Object.freeze({ open: '10:00', close: '22:00', closed: false })])));
+const DEFAULT_MIN_NOTICE_HOURS = 1;
+// How far inside the notice a booking may still come, for a customer who
+// picked a time and then took a while over the rest of the form.
+const NOTICE_GRACE_MS = 30 * 60 * 1000;
 
 // How long the settings and a day's taken times are remembered (see "A
 // short memory"), and the most days remembered at once.
@@ -231,6 +242,12 @@ async function submitBooking(req, res) {
         if (!booking) return reply(res, 400, { ok: false, error: 'invalid' });
         const settings = await readSettings();
         if (!dateAllowed(booking.date, settings, now)) return reply(res, 400, { ok: false, error: 'invalid' });
+        // A day or time the shop is closed, or too soon (see slotOpen).
+        // Nothing is counted or stored: the page takes the customer back to
+        // pick another time with the hours as they are now.
+        if (!slotOpen(booking.date, booking.time, settings, now)) {
+            return reply(res, 409, { ok: false, error: 'closed' });
+        }
 
         const id = booking.requestId;
         // Before anything is counted, so a customer who picked a time that
@@ -456,8 +473,11 @@ const heldMemory = new Map();       // UK date -> that day's held bookings
 
 // The settings this function uses from availability/settings, which staff
 // edit on the dashboard: how many days ahead the page offers (60 when
-// unset), and the minutes between drop-off times. The latter is read the
-// way book/booking.js reads it (slotMinutes there).
+// unset), the minutes between drop-off times, each day's opening hours,
+// the closed dates and the notice. Each is read the way book/booking.js
+// reads it (slotMinutes and renderTimeSlots there), so a time the page
+// offers is one this accepts. While the doc does not exist the page uses
+// DEFAULT_AVAILABILITY, and so does this (DEFAULT_HOURS below).
 function readSettings() {
     return remembered(settingsMemory, 'settings', loadSettings);
 }
@@ -466,10 +486,53 @@ async function loadSettings() {
     const snap = await db.collection('availability').doc('settings').get();
     const v = snap.exists ? snap.get('maxFutureDays') : undefined;
     const slot = snap.exists ? snap.get('slotIntervalMinutes') : undefined;
+    const hours = snap.exists ? snap.get('workingHours') : DEFAULT_HOURS;
+    const blocked = snap.exists ? snap.get('blockedDates') : [];
+    const notice = snap.exists ? snap.get('minNoticeHours') : DEFAULT_MIN_NOTICE_HOURS;
     return {
         maxDays: (typeof v === 'number' && Number.isFinite(v) && v > 0) ? Math.min(Math.floor(v), 3650) : 60,
-        slotMinutes: Number.isInteger(slot) && slot >= 5 && slot <= 240 ? slot : DEFAULT_SLOT_MINUTES
+        slotMinutes: Number.isInteger(slot) && slot >= 5 && slot <= 240 ? slot : DEFAULT_SLOT_MINUTES,
+        // A day with no hours, or hours that are not two times, is closed.
+        workingHours: hours && typeof hours === 'object' ? hours : {},
+        blockedDates: Array.isArray(blocked) ? blocked.filter(s => typeof s === 'string') : [],
+        minNoticeMs: (typeof notice === 'number' && Number.isFinite(notice) && notice > 0 ? notice : 0) * HOUR_MS
     };
+}
+
+// Whether the shop takes drop-offs at this UK date and time, by the hours
+// staff set on the dashboard (Online Bookings, Booking hours):
+// - the date is not one of the closed dates (blockedDates);
+// - that day is open (its workingHours entry is there and not closed);
+// - the time is one of the page's slots: from opening, every slotMinutes,
+//   the last one starting before closing (generateSlots in book/booking.js);
+// - it is no sooner than the notice staff set (minNoticeHours), less
+//   NOTICE_GRACE_MS for a customer who took a while over the rest of the
+//   form after picking it, and never in the past.
+// The page only offers such times; this stops one that is sent anyway: a
+// request made by hand, or a page that could not load the hours or was
+// opened before they changed (2 Dec 2026, booking 4D7CDF: a Saturday at
+// 10:00 when Saturdays are closed).
+function slotOpen(date, time, settings, now) {
+    if (settings.blockedDates.includes(date)) return false;
+    const [y, m, d] = date.split('-').map(Number);
+    const day = DAY_KEYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+    const hours = settings.workingHours[day];
+    if (!hours || typeof hours !== 'object' || hours.closed) return false;
+    if (typeof hours.open !== 'string' || typeof hours.close !== 'string'
+        || !TIME_RE.test(hours.open) || !TIME_RE.test(hours.close)) return false;
+    const open = minutesOf(hours.open);
+    const close = minutesOf(hours.close);
+    const at = minutesOf(time);
+    if (at < open || at >= close || (at - open) % settings.slotMinutes !== 0) return false;
+    const [hh, mm] = time.split(':').map(Number);
+    const earliest = now.getTime() + Math.max(0, settings.minNoticeMs - NOTICE_GRACE_MS);
+    return ukTime(y, m, d, hh, mm).getTime() >= earliest;
+}
+
+// "18:30" as minutes after midnight.
+function minutesOf(t) {
+    const [h, m] = t.split(':').map(Number);
+    return h * 60 + m;
 }
 
 // The drop-off day must be between today and the last day the page offers,

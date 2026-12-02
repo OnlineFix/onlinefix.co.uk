@@ -694,3 +694,11 @@ select {
         box-shadow: none !important;
     }
 }
+
+/* "Try again" under the time slots when the opening times could not load
+   (loadAvailability in booking.js). */
+.time-slots-retry {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin: 0 1rem 1.25rem;
+}

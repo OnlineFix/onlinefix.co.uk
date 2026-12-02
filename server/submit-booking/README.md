@@ -28,6 +28,16 @@ each booking here as JSON, photos included. The function:
   and each day's bookings at most once in 10 seconds per running instance,
   and the booking page can be that far behind the dashboard.
 
+- refuses a drop-off time the shop does not take, with `409` and
+  `{"ok":false,"error":"closed"}`, before anything is counted or stored: a
+  closed day or closed date, a time outside that day's hours or not one of
+  the page's slots, or one sooner than the notice (with 30 minutes' slack
+  for a customer slow over the form, and never in the past). It reads the
+  hours from `availability/settings` the way the booking page does (and
+  the page's own defaults while that doc does not exist), so a time the
+  page offers is one it accepts. Added after a booking came in for a
+  Saturday at 10:00 when Saturdays were closed (2 Dec 2026);
+
 - saves where the visit came from, when the page sends it (`lead`, worked
   out by `js/cookies.js`), on the booking as `leadSource`: the channel
   (`search`, `ai`, `gbp`, `social`, `direct`...), the first page of the

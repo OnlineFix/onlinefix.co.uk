@@ -842,7 +842,9 @@
         // to 21:45, and none sooner than minNoticeHours from now. It reads
         // the doc each time it is opened, so a saved change reaches the next
         // customer who opens it. The booking function (server/submit-booking/)
-        // reads slotIntervalMinutes too, to tell which times are taken.
+        // reads these settings too: slotIntervalMinutes to tell which times
+        // are taken, and the hours, closed dates and notice to refuse a
+        // booking for a time the page would not offer (slotOpen there).
         //
         // workingHours, minNoticeHours and slotIntervalMinutes are edited
         // here. The doc's other settings (how far ahead, closed dates) are

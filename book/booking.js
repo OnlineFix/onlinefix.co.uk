@@ -111,10 +111,17 @@
     const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
     const clearChildren = (el) => { while (el.firstChild) el.removeChild(el.firstChild); };
 
+    // What the date hint and the time slots say when the hours could not be
+    // loaded (see loadAvailability).
+    const HOURS_FAILED_HINT = "We couldn't load our opening times.";
+    const HOURS_FAILED_SLOTS = 'Check your connection and try again, or call us on 07940 730537.';
+
     // ---- State -----------------------------------------------------------
     const state = {
         step: 1,
         availability: null,
+        availabilityLoading: false,
+        availabilityFailed: false,   // the hours could not be read: no times offered
         taken: {},           // date -> UK times already taken ['18:00', ...]
         takenLoading: {},    // date -> true while asking the booking function
         photos: [],          // [{ id, file, sizeKB }]
@@ -473,16 +480,36 @@
     }
 
     // ---- Step 3: date + time ---------------------------------------------
+    // The hours come from availability/settings, or DEFAULT_AVAILABILITY
+    // while that doc does not exist. When the doc cannot be read (no
+    // signal, a blocker, Firestore down) no times are offered: the page
+    // says so, with a button to try again and the phone number. It used to
+    // fall back to DEFAULT_AVAILABILITY then, which offered 7 days from
+    // 10:00 whatever the shop's hours were (2 Dec 2026: a Saturday 10:00
+    // booking when Saturdays were closed). The booking function checks the
+    // hours too, and refuses a closed time with 409 "closed".
     async function loadAvailability() {
+        if (state.availabilityLoading) return;
+        state.availabilityLoading = true;
+        state.availabilityFailed = false;
+        state.availability = null;
+        if (state.preferredDate) renderTimeSlots(state.preferredDate);
         try {
             const snap = await db.collection('availability').doc('settings').get();
             state.availability = snap.exists ? snap.data() : DEFAULT_AVAILABILITY;
         } catch (err) {
-            console.warn('Could not load availability/settings, using defaults:', err);
-            state.availability = DEFAULT_AVAILABILITY;
+            console.warn('Could not load availability/settings:', err);
+            state.availabilityFailed = true;
+        } finally {
+            state.availabilityLoading = false;
+        }
+        const hint = $('#date-hint');
+        if (state.availabilityFailed) {
+            if (hint) hint.textContent = HOURS_FAILED_HINT;
+            renderTimeSlots(state.preferredDate);
+            return;
         }
         const a = state.availability;
-        const hint = $('#date-hint');
         if (hint) hint.textContent = hoursSummary(a.workingHours);
         const dateInput = $('#preferred-date');
         if (dateInput) {
@@ -601,7 +628,17 @@
             container.appendChild(p);
         };
 
-        if (!state.availability) return renderEmpty('Loading availability…');
+        if (state.availabilityFailed) {
+            renderEmpty(HOURS_FAILED_SLOTS);
+            const retry = document.createElement('button');
+            retry.type = 'button';
+            retry.className = 'btn btn-secondary time-slots-retry';
+            retry.textContent = 'Try again';
+            retry.addEventListener('click', () => loadAvailability());
+            container.appendChild(retry);
+            return;
+        }
+        if (!state.availability) return renderEmpty('Loading our opening times…');
         if (!dateStr) return renderEmpty('Pick a date first.');
 
         const a = state.availability;
@@ -966,6 +1003,7 @@
                 const refused = new Error('Booking not accepted (HTTP ' + res.status + ')');
                 refused.status = res.status;
                 if (res.status === 409 && answer && answer.error === 'taken') refused.code = 'taken';
+                if (res.status === 409 && answer && answer.error === 'closed') refused.code = 'closed';
                 throw refused;
             }
 
@@ -989,6 +1027,19 @@
                 showStep(3);
                 renderTimeSlots(date);
                 showError('preferred-time', `Sorry, ${time} has just been booked by someone else. Please pick another time.`);
+                return;
+            }
+            if (err && err.code === 'closed') {
+                // The booking function says the shop does not take
+                // drop-offs at that time: the hours changed since this page
+                // loaded them, or the time is now too soon. Nothing was
+                // saved: back to step 3 with the hours as they are now,
+                // everything else kept.
+                state.preferredTime = '';
+                showStep(3);
+                await loadAvailability();
+                showError('preferred-time', 'Sorry, we can\'t take a drop-off at that time. '
+                    + 'Please pick another day or time.');
                 return;
             }
             console.error('Booking submit failed:', err);
