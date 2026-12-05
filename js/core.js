@@ -209,23 +209,54 @@ if (window.matchMedia('(max-width: 767px)').matches) {
 document.addEventListener('touchstart', function () {}, { passive: true });
 
 // Floating accent dots inside the homepage hero and the grid-background
-// page headers. Deferred until idle so spawning never competes with LCP;
+// page headers. Every December the homepage hero gets falling snowflakes
+// instead (styled in index.html); the dots come back by themselves in
+// January. Deferred until idle so spawning never competes with LCP;
 // skipped entirely under prefers-reduced-motion.
 (function () {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var interval = null;
     var targets = [];
+    // The visitor's own clock decides. getMonth() counts from 0, so 11 is December.
+    var isDecember = new Date().getMonth() === 11;
+    var narrowScreen = window.matchMedia('(max-width: 768px)');
+
+    function spawnDot(target) {
+        var el = document.createElement('div');
+        var size = Math.random() * 2 + 3;
+        el.className = 'float-dot';
+        el.style.width = size + 'px';
+        el.style.height = size + 'px';
+        el.style.left = (Math.random() * 100) + '%';
+        target.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.remove(); }, 8000);
+    }
+
+    function spawnSnowflake(target) {
+        // Only some ticks make a flake, and fewer on phones, so the hero
+        // gets gentle snow rather than a blizzard.
+        if (Math.random() > (narrowScreen.matches ? 0.3 : 0.75)) return;
+        var el = document.createElement('div');
+        var near = Math.random();          // 0 = far away … 1 = close up
+        var size = 8 + near * 16;          // 8–24px
+        var fall = 14 - near * 6;          // seconds to fall: 14 far … 8 near
+        var sway = 2 + Math.random() * 2;  // seconds per side-to-side drift
+        el.className = 'snowflake';
+        el.style.width = size + 'px';
+        el.style.height = size + 'px';
+        el.style.left = (Math.random() * 100) + '%';
+        el.style.setProperty('--alpha', (0.4 + near * 0.5).toFixed(2));
+        el.style.animationDuration = fall + 's, ' + sway + 's';
+        // Start each drift at a random point so the flakes don't sway in step.
+        el.style.animationDelay = '0s, ' + (-Math.random() * sway) + 's';
+        target.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.remove(); }, fall * 1000);
+    }
 
     function spawn() {
         targets.forEach(function (target) {
-            var el = document.createElement('div');
-            var size = Math.random() * 2 + 3;
-            el.className = 'float-dot';
-            el.style.width = size + 'px';
-            el.style.height = size + 'px';
-            el.style.left = (Math.random() * 100) + '%';
-            target.appendChild(el);
-            setTimeout(function () { if (el.parentNode) el.remove(); }, 8000);
+            if (isDecember && target.classList.contains('hero')) spawnSnowflake(target);
+            else spawnDot(target);
         });
     }
 

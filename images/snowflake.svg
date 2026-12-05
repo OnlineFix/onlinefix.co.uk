@@ -1,0 +1,4 @@
+<!-- Six-armed snowflake for the homepage hero's December snow (see .snowflake in index.html).
+     Each arm is a spoke from the centre plus a V-shaped branch near its tip. The page uses it as a mask,
+     so only its shape matters: the colour comes from the page's CSS. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 24 24"><path d="M0 0L0-10M-3-9.5L0-6.5L3-9.5M0 0L8.66-5M6.73-7.35L5.63-3.25L9.73-2.15M0 0L8.66 5M9.73 2.15L5.63 3.25L6.73 7.35M0 0L0 10M3 9.5L0 6.5L-3 9.5M0 0L-8.66 5M-6.73 7.35L-5.63 3.25L-9.73 2.15M0 0L-8.66-5M-9.73-2.15L-5.63-3.25L-6.73-7.35" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
