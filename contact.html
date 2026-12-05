@@ -274,6 +274,50 @@
             }
     }
 
+        .areas-block {
+            margin-top: 2.5rem;
+            border: 1px solid #333;
+            padding: 2.5rem;
+        }
+
+        .areas-block h3 {
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .areas-block p {
+            font-family: monospace;
+            color: #aaa;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .areas-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0 0 1rem;
+            padding: 0;
+        }
+
+        .areas-list li {
+            border: 1px solid #444;
+            padding: 0.35rem 0.75rem;
+            font-size: 0.9rem;
+            color: var(--hex-white);
+        }
+
+        @media (max-width: 768px) {
+            .areas-block {
+                padding: 1.5rem;
+                margin-top: 1.5rem;
+            }
+        }
+
         .location-section {
             padding: 4rem 0;
             background: var(--hex-black);
@@ -649,8 +693,11 @@
                     <a href="services.html" class="nav-link">Services<span class="nav-caret" aria-hidden="true">&#9662;</span></a>
                     <ul class="nav-dropdown" aria-label="Repair services">
                         <li><a href="console-repair.html">Console Repair</a></li>
+                        <li><a href="playstation-repair.html">PlayStation Repair</a></li>
+                        <li><a href="xbox-repair.html">Xbox Repair</a></li>
                         <li><a href="iphone-repair.html">Phone Repair</a></li>
                         <li><a href="laptop-repair.html">Laptop Repair</a></li>
+                        <li><a href="macbook-repair.html">MacBook Repair</a></li>
                         <li><a href="pc-repair.html">PC Repair</a></li>
                         <li><a href="tablet-repair.html">Tablet Repair</a></li>
                         <li><a href="data-recovery.html">Data Recovery</a></li>
@@ -778,6 +825,29 @@
                             </a>
                         </div>
                     </div>
+                </div>
+                <div class="areas-block fade-in" id="areas">
+                    <h3>Areas We Cover</h3>
+                    <p>Our workshop is at 13 Quarry Street in Guildford town centre. Customers drop off phones,
+                        laptops, MacBooks, PCs and games consoles from across Surrey and the Hampshire border,
+                        including:</p>
+                    <ul class="areas-list" aria-label="Towns we serve">
+                        <li>Guildford</li>
+                        <li>Godalming</li>
+                        <li>Woking</li>
+                        <li>Farnham</li>
+                        <li>Cranleigh</li>
+                        <li>Farnborough</li>
+                        <li>Haslemere</li>
+                        <li>Leatherhead</li>
+                        <li>Epsom &amp; Ewell</li>
+                        <li>Esher</li>
+                        <li>Walton-on-Thames</li>
+                    </ul>
+                    <p>Every repair is done here in Guildford, not posted away. Book a drop-off time online or call
+                        07940 730537. Most repairs are ready the same day, so one trip in and one trip back is
+                        usually all it takes.</p>
+                    <a href="/book/" class="directions-btn"><i class="fas fa-calendar-check" aria-hidden="true"></i> Book a Drop-Off</a>
                 </div>
             </div>
         </section>
