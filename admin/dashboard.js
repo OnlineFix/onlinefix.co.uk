@@ -4516,7 +4516,11 @@
                      data-do-dragend="kanbanDragEnd"
                      data-do-click="viewRepair"
                      data-do-keydown="viewRepairOnKey">
-                    <div class="kanban-card-id">${escapeHTML(repair.repairId)} ${priorityHTML}</div>
+                    <!-- No repair number: at 20 characters it was the
+                         widest thing on the card and pushed the columns out
+                         of line, and the owner never reads it there. It is
+                         on the job sheet the card opens. -->
+                    ${priorityHTML ? `<div class="kanban-card-flags">${priorityHTML}</div>` : ''}
                     <div class="kanban-card-customer">${escapeHTML(repair.customerName)}</div>
                     <div class="kanban-card-device">${escapeHTML(repair.brand)} ${escapeHTML(repair.model)}</div>
                     ${flagHTML}
