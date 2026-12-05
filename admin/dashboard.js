@@ -2312,7 +2312,8 @@
            HOLDING_STATUSES in server/submit-booking/index.js), so the time
            is free again on the booking page within seconds.
 
-           ---- Wording: a DRAFT until the owner approves it ---- */
+           ---- Wording: approved by the owner on 5 Dec 2026, so any change
+           to what the customer reads needs their OK again ---- */
         const BOOKING_MESSAGE_MAX = 2000;
         const BOOKING_SUBJECT_MAX = 120;
         const BOOKING_MESSAGE_SIGNOFF = ['Thanks,', 'OnlineFix™'];
@@ -2342,7 +2343,7 @@
         function bookingQuestionsLine(phone) {
             return `If you have any questions, just reply to this email or call us on ${phone} (7 days, 10am to 10pm).`;
         }
-        // ---- End of the draft wording ----
+        // ---- End of the approved wording ----
 
         // What staff typed, tidied: Windows line ends made plain, spaces at
         // line ends and blank lines at either end dropped, at most one blank
