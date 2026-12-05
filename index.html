@@ -424,9 +424,9 @@
         @media(max-width:768px){.navbar{background:var(--hex-white);border-bottom:2px solid var(--hex-black)}.nav-logo{font-size:1.1rem;padding:0 1rem;letter-spacing:-0.5px}.nav-container{justify-content:space-between;height:54px}.mobile-menu-toggle{display:flex;align-items:center;background:transparent;border:none;padding:0 1rem;color:var(--hex-black)}.nav-menu{display:none;flex-direction:column;justify-content:flex-start;position:absolute;top:54px;left:0;right:0;height:calc(100vh - 54px);height:calc(100dvh - 54px);overflow-y:auto;background:var(--hex-white);border-top:2px solid var(--hex-black)}.nav-menu li.nav-cta-item{margin-top:auto}.nav-menu.active{display:flex}.nav-link{flex:1;padding:1.5rem;border-left:none;border-bottom:1px solid #eee;min-height:48px}.nav-cta{flex:1;padding:1.5rem;justify-content:center;border-left:none;min-height:48px}.container{padding:0 12px}.section-title{padding-top:2rem;margin-bottom:0}.cta-button{width:100%;margin:0.5rem 0}body:has(.mobile-contact-bar) .hero .cta-button[href^="tel:"],body:has(.mobile-contact-bar) .hero .cta-button[href*="wa.me"]{display:none}}
     </style>
     <!-- Deferred stylesheets (non-render-blocking) -->
-    <link rel="stylesheet" href="/css/core.min.css?v=20261006" media="print" data-async-css>
+    <link rel="stylesheet" href="/css/core.min.css?v=20261205" media="print" data-async-css>
     <link rel="stylesheet" href="/css/icons.min.css?v=20260611" media="print" data-async-css>
-    <noscript><link rel="stylesheet" href="/css/core.min.css?v=20261006"><link rel="stylesheet" href="/css/icons.min.css?v=20260611"></noscript>
+    <noscript><link rel="stylesheet" href="/css/core.min.css?v=20261205"><link rel="stylesheet" href="/css/icons.min.css?v=20260611"></noscript>
     <style>
         .hero {
             min-height: 90vh;
@@ -1234,42 +1234,11 @@
     </div>
 
 
-    <!-- Hero floating dots are spawned by core.js (.hero / .page-header).
-         Every December the hero gets the falling snowflakes below instead. -->
+    <!-- Hero floating dots are spawned by core.js (.hero / .page-header) -->
     <style>
         @keyframes float-up-card {
             0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
             100% { transform: translateY(-280px) rotate(90deg); opacity: 0; }
-        }
-
-        /* December snow in the hero. images/snowflake.svg is used as a mask
-           that cuts the brand gradient into a snowflake shape. core.js gives
-           each flake its size, position, speed and --alpha: near flakes are
-           bigger, faster and stronger, far ones faint. They start above the
-           hero, drift side to side as they fall, and stay behind the white
-           card like the dots do. */
-        .snowflake {
-            position: absolute;
-            top: -24px;
-            z-index: 1;
-            pointer-events: none;
-            background: linear-gradient(135deg, rgb(0 51 255 / var(--alpha, 0.6)), rgb(0 198 255 / var(--alpha, 0.6)));
-            -webkit-mask: url(/images/snowflake.svg) center / contain no-repeat;
-            mask: url(/images/snowflake.svg) center / contain no-repeat;
-            animation: snow-fall 11s linear forwards, snow-sway 3s ease-in-out infinite alternate;
-            will-change: transform, opacity;
-        }
-
-        @keyframes snow-fall {
-            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-            8%, 85% { opacity: 1; }
-            100% { transform: translateY(calc(100vh + 24px)) rotate(300deg); opacity: 0; }
-        }
-
-        /* Side-to-side drift, measured in flake widths so near flakes drift further */
-        @keyframes snow-sway {
-            from { translate: -120% 0; }
-            to { translate: 120% 0; }
         }
     </style>
     <script src="/js/home.js?v=20261127" defer></script>

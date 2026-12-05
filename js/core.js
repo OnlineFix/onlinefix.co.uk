@@ -210,7 +210,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
 
 // Floating accent dots inside the homepage hero and the grid-background
 // page headers. Every December the homepage hero gets falling snowflakes
-// instead (styled in index.html); the dots come back by themselves in
+// instead (styled next to the dots in core.css); the dots come back in
 // January. Deferred until idle so spawning never competes with LCP;
 // skipped entirely under prefers-reduced-motion.
 (function () {
@@ -225,6 +225,11 @@ document.addEventListener('touchstart', function () {}, { passive: true });
         var el = document.createElement('div');
         var size = Math.random() * 2 + 3;
         el.className = 'float-dot';
+        // Absolute here as well as in core.css: core.css loads in the
+        // background, and on a slow connection a particle can be spawned
+        // before it arrives. In the page flow it would push the hero's card
+        // about (layout shift, which PageSpeed counts against the site).
+        el.style.position = 'absolute';
         el.style.width = size + 'px';
         el.style.height = size + 'px';
         el.style.left = (Math.random() * 100) + '%';
@@ -242,6 +247,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
         var fall = 14 - near * 6;          // seconds to fall: 14 far … 8 near
         var sway = 2 + Math.random() * 2;  // seconds per side-to-side drift
         el.className = 'snowflake';
+        el.style.position = 'absolute';    // see spawnDot
         el.style.width = size + 'px';
         el.style.height = size + 'px';
         el.style.left = (Math.random() * 100) + '%';

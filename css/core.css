@@ -1271,6 +1271,38 @@ a[aria-label] > i[class*="fa-"]:only-child,
     will-change: transform, opacity;
 }
 
+/* December snow: core.js spawns these in the homepage hero instead of the
+   dots. images/snowflake.svg is used as a mask that cuts the brand gradient
+   into a snowflake shape. core.js gives each flake its size, position,
+   speed and --alpha: near flakes are bigger, faster and stronger, far ones
+   faint. They start above the hero, drift side to side as they fall, and
+   stay behind the white card like the dots do. (Kept here rather than in
+   index.html: the homepage only just fits in the first network round trip,
+   and a few hundred more bytes there cost a point of PageSpeed on mobile.) */
+.snowflake {
+    position: absolute;
+    top: -24px;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgb(0 51 255 / var(--alpha, 0.6)), rgb(0 198 255 / var(--alpha, 0.6)));
+    -webkit-mask: url(/images/snowflake.svg) center / contain no-repeat;
+    mask: url(/images/snowflake.svg) center / contain no-repeat;
+    animation: snow-fall 11s linear forwards, snow-sway 3s ease-in-out infinite alternate;
+    will-change: transform, opacity;
+}
+
+@keyframes snow-fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    8%, 85% { opacity: 1; }
+    100% { transform: translateY(calc(100vh + 24px)) rotate(300deg); opacity: 0; }
+}
+
+/* Side-to-side drift, measured in flake widths so near flakes drift further */
+@keyframes snow-sway {
+    from { translate: -120% 0; }
+    to { translate: 120% 0; }
+}
+
 /* ANIMATIONS */
 .fade-in {
     opacity: 0;

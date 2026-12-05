@@ -13,7 +13,7 @@ const RUNTIME_CACHE = `runtime-${SW_VERSION}`;
 const SHELL_URLS = [
     '/',
     '/index.html',
-    '/css/core.min.css?v=20261006',
+    '/css/core.min.css?v=20261205',
     '/css/icons.min.css?v=20260611',
     '/js/core.js?v=20261205',
     '/js/cookies.js?v=20261129',
