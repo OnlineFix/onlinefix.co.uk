@@ -6,16 +6,16 @@
    - Never caches /admin/ (auth-gated, always fresh)
 */
 
-const SW_VERSION = 'onlinefix-v18';
+const SW_VERSION = 'onlinefix-v19';
 const SHELL_CACHE = `shell-${SW_VERSION}`;
 const RUNTIME_CACHE = `runtime-${SW_VERSION}`;
 
 const SHELL_URLS = [
     '/',
     '/index.html',
-    '/css/core.min.css?v=20261006',
+    '/css/core.min.css?v=20261205',
     '/css/icons.min.css?v=20260611',
-    '/js/core.js?v=20261127',
+    '/js/core.js?v=20261205',
     '/js/cookies.js?v=20261129',
     '/images/onlinefix-logo.webp?v=2',
     '/favicon-192x192.png',
