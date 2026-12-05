@@ -1132,6 +1132,14 @@
             return !!(sent && when && when <= sent);
         }
 
+        // The messages staff have emailed the customer about this booking
+        // (Message customer), oldest first. Each is { kind: 'email', at, to,
+        // subject, text, mailId }; text is only the words staff typed.
+        function bookingMessages(b) {
+            return (Array.isArray(b && b.messages) ? b.messages : [])
+                .filter(m => m && typeof m === 'object' && typeof m.text === 'string');
+        }
+
         function renderBookingCard(b, withDate) {
             const isNew = isNewBooking(b);
             const photos = Array.isArray(b.photoPaths) ? b.photoPaths.length : 0;
@@ -1145,6 +1153,7 @@
                         <span class="booking-card-chips">
                             <span class="booking-chip${isNew ? ' booking-chip--new' : ''}">${isNew ? 'New' : 'Confirmed'}</span>
                             ${missedEmailSent(b) ? '<span class="booking-chip booking-chip--missed">Missed, emailed</span>' : ''}
+                            ${bookingMessages(b).length ? '<span class="booking-chip booking-chip--messaged">Messaged</span>' : ''}
                         </span>
                         ${photos ? `<span class="kanban-card-age"><i class="fas fa-image"></i> ${photos}</span>` : ''}
                     </div>
@@ -1242,6 +1251,22 @@
                 ? `<div><span>Confirmation email</span>Sent ${escapeHTML(emailedAt)}${emailedTo ? ' to ' + escapeHTML(emailedTo) : ''}</div>` : '';
             const missedFact = missedAt
                 ? `<div><span>Missed appointment email</span>Sent ${escapeHTML(missedAt)}${missedTo ? ' to ' + escapeHTML(missedTo) : ''}</div>` : '';
+            // Message customer and Decline: what the customer's email will
+            // say around the words typed here, drawn by the same functions
+            // that write the email, so the box shows what they will read.
+            const messages = bookingMessages(booking);
+            const canEmail = isValidEmail(email);
+            const ukWhen = window.OnlineFixEmail ? OnlineFixEmail.ukWhen(booking.preferredAt) : null;
+            const hiText = `Hi ${greetingName(first) || 'there'},`;
+            const messagesHtml = messages.length ? `
+                <span class="bk-label">Messages you've emailed (${messages.length})</span>
+                <div class="bk-msgs">${messages.map(m => `
+                    <div class="bk-msg">
+                        <div class="bk-msg__meta">${escapeHTML(formatBookingTime(m.at))}${m.to ? ' to ' + escapeHTML(m.to) : ''}</div>
+                        ${m.subject ? `<div class="bk-msg__subject">${escapeHTML(m.subject)}</div>` : ''}
+                        <div class="bk-msg__text">${escapeHTML(m.text)}</div>
+                    </div>`).join('')}
+                </div>` : '';
             const lead = leadSourceOf(booking);
             const leadFacts = lead ? [
                 `<div><span>Came from</span>${escapeHTML(leadChannelText(lead))}</div>`,
@@ -1284,6 +1309,7 @@
                                 ${photos.length ? bookingPhotoTiles(photos) : '<p class="bk-none">No photos were sent with this booking.</p>'}
                                 <span class="bk-label">Fault, as the customer wrote it</span>
                                 <div class="bk-fault">${escapeHTML(booking.issue || 'Not given')}</div>
+                                ${messagesHtml}
                                 <div class="booking-facts">
                                     <div><span>Name</span>${escapeHTML(customer.name || 'Not given')}</div>
                                     <div><span>Phone</span>${phoneLink}</div>
@@ -1355,6 +1381,53 @@
                                     <input type="number" class="form-input" id="bk-cost" min="0" step="0.01" inputmode="decimal" value="${escapeHTML(cost)}">
                                 </div>
                             </div>
+                            <!-- Message customer: an email in the shop's
+                                 words, around the words typed here. -->
+                            <div class="bk-message-only bk-compose">
+                                <p class="bk-compose__intro">Email ${escapeHTML(customer.name || 'the customer')} about this booking. Their reply comes to the shop Gmail.</p>
+                                <div class="booking-facts">
+                                    <div><span>To</span>${canEmail ? escapeHTML(email) : 'No email address'}</div>
+                                    <div><span>Booking</span>${escapeHTML(when ? formatBookingTime(booking.preferredAt) : 'No time given')} · ${escapeHTML(bookingReference(booking))}</div>
+                                </div>
+                                ${canEmail ? '' : `<p class="bk-compose__warn">This booking has no valid email address, so it cannot be emailed.${phone ? ` Use WhatsApp, or call or text ${escapeHTML(phone)}.` : ''}</p>`}
+                                <div class="form-group">
+                                    <label class="form-label" for="bk-msg-subject">Subject</label>
+                                    <input type="text" class="form-input" id="bk-msg-subject" maxlength="${BOOKING_SUBJECT_MAX}" autocomplete="off" value="${escapeHTML(bookingMessageSubject(ukWhen))}">
+                                </div>
+                                <span class="bk-label">Ready-made lines: tap one to add it, then change it as you like</span>
+                                <div class="bk-starters">${BOOKING_MESSAGE_STARTERS.map((s, i) =>
+                                    `<button type="button" class="bk-starter" data-bk-starter="${i}">${escapeHTML(s.label)}</button>`).join('')}
+                                </div>
+                                <label class="form-label" for="bk-msg-text">Your message</label>
+                                <div class="bk-letter">
+                                    <div class="bk-letter__fixed">${escapeHTML(hiText)}</div>
+                                    <textarea class="form-input form-textarea" id="bk-msg-text" maxlength="${BOOKING_MESSAGE_MAX}" rows="6" placeholder="Type your message here"></textarea>
+                                    <div class="bk-letter__fixed">${escapeHTML(BOOKING_MESSAGE_SIGNOFF[0])}<br>${escapeHTML(BOOKING_MESSAGE_SIGNOFF[1])}</div>
+                                </div>
+                                <small class="bk-compose__note">Under your message the email also shows the drop-off time, device and reference, and says they can reply to the email or call ${escapeHTML(SHOP_PHONE)}. WhatsApp opens the same words in WhatsApp instead, without the booking details.</small>
+                            </div>
+                            <!-- Decline: tells the customer, frees the time. -->
+                            <div class="bk-decline-only bk-compose">
+                                <p class="bk-compose__intro">Decline ${escapeHTML(customer.name || 'this customer')}'s booking${when ? ' for ' + escapeHTML(formatBookingTime(booking.preferredAt)) : ''}. The time becomes free again on the booking page, and the booking leaves the board. The customer's details are kept${photos.length ? ', and their photos are deleted, as the booking terms promise' : ''}.</p>
+                                <span class="bk-label">Reason: tap one, then change the words as you like</span>
+                                <div class="bk-starters">${BOOKING_DECLINE_REASONS.map((r, i) =>
+                                    `<button type="button" class="bk-starter" data-bk-reason="${i}" aria-pressed="false">${escapeHTML(r.label)}</button>`).join('')}
+                                </div>
+                                <label class="form-label" for="bk-decline-text">What the customer reads</label>
+                                <div class="bk-letter">
+                                    <div class="bk-letter__fixed">${escapeHTML(hiText)}<br><br>${escapeHTML(bookingDeclineLead(ukWhen, passed))}</div>
+                                    <textarea class="form-input form-textarea" id="bk-decline-text" maxlength="${BOOKING_MESSAGE_MAX}" rows="4" placeholder="The reason, in your words (you can leave this empty)"></textarea>
+                                    <div class="bk-letter__fixed">${escapeHTML(bookingQuestionsLine(SHOP_PHONE))}<br><br>${escapeHTML(BOOKING_MESSAGE_SIGNOFF[0])}<br>${escapeHTML(BOOKING_MESSAGE_SIGNOFF[1])}</div>
+                                </div>
+                                <label class="booking-check">
+                                    <input type="checkbox" id="bk-decline-rebook">
+                                    <span>Add a "Book a new time" button, for a customer who could come at another time.</span>
+                                </label>
+                                <label class="booking-check">
+                                    <input type="checkbox" id="bk-decline-email"${canEmail && window.OnlineFixEmail ? ' checked' : ' disabled'}>
+                                    <span>Email this to the customer${canEmail ? ' at ' + escapeHTML(email) : ''}. Untick to decline without telling them. <small>${canEmail ? (window.OnlineFixEmail ? '' : 'The email layout did not load. Reload the page to send this email.') : `This booking has no valid email address.${phone ? ` Call or text ${escapeHTML(phone)} instead.` : ''}`}</small></span>
+                                </label>
+                            </div>
                             <!-- What Confirm booking and Book in also send. -->
                             <div class="bk-view-only bk-options">
                                 ${isNew ? `<label class="booking-check">
@@ -1371,10 +1444,17 @@
                              beside the buttons however far down the box is. -->
                         <div class="alert alert-error hidden" id="bk-error" style="margin: 1rem 0 0;"></div>
                         <div class="modal-actions booking-actions">
-                            <button type="button" class="btn btn-danger bk-view-only" data-booking-action="remove"><i class="fas fa-trash"></i> Remove</button>
+                            <button type="button" class="btn btn-danger bk-view-only" data-booking-action="decline" title="Tell the customer you can't take this booking"><i class="fas fa-ban"></i> Decline</button>
+                            <button type="button" class="btn btn-danger bk-view-only" data-booking-action="remove" title="Take a junk booking off the board without telling anyone"><i class="fas fa-trash"></i> Remove</button>
                             <button type="button" class="btn btn-secondary bk-edit-only" data-booking-action="cancel-edit">Cancel</button>
+                            <button type="button" class="btn btn-secondary bk-message-only" data-booking-action="back">Cancel</button>
+                            <button type="button" class="btn btn-secondary bk-decline-only" data-booking-action="back">Cancel</button>
                             <span class="modal-actions__spacer"></span>
+                            <button type="button" class="btn btn-whatsapp bk-message-only" data-booking-action="whatsapp"${phone ? '' : ' disabled data-off title="No phone number"'}><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                            <button type="button" class="btn btn-primary bk-message-only" data-booking-action="send-message"${canEmail ? '' : ' disabled data-off'}><i class="fas fa-paper-plane"></i> Send email</button>
+                            <button type="button" class="btn btn-danger bk-decline-only" data-booking-action="send-decline"><i class="fas fa-ban"></i> Decline booking</button>
                             <button type="button" class="btn btn-secondary bk-view-only" data-booking-action="edit"><i class="fas fa-pen"></i> Edit details</button>
+                            <button type="button" class="btn btn-secondary bk-view-only" data-booking-action="message"><i class="fas fa-envelope"></i> <span>Message<span class="bk-wide-only"> customer</span></span></button>
                             ${passed ? `<button type="button" class="btn btn-secondary bk-view-only" data-booking-action="missed"><i class="fas fa-envelope"></i> Missed appointment email</button>` : ''}
                             <button type="button" class="btn btn-secondary bk-view-only" data-booking-action="${isNew ? 'confirm' : 'unconfirm'}">
                                 <i class="fas ${isNew ? 'fa-check' : 'fa-rotate-left'}"></i> ${isNew ? 'Confirm booking' : 'Mark as new'}
@@ -1428,16 +1508,54 @@
                 refresh();
             }
 
-            const BUSY_LABELS = { save: 'Saving…', confirm: 'Saving…', unconfirm: 'Saving…', remove: 'Removing…', 'book-in': 'Booking in…', missed: 'Sending…' };
+            /* The ready-made lines. A message line is added under what is
+               typed already. A decline reason replaces the words when they
+               are empty or still another reason's, and otherwise goes under
+               them, so nothing typed is lost; it also ticks "Book a new
+               time" for the reason that wants it. A line with a gap to fill
+               ("£__") puts the cursor on the gap; others leave the keyboard
+               down, so the iPad keeps the whole box in view. */
+            const addLine = (box, line, replace) => {
+                const now = box.value.replace(/\s+$/, '');
+                box.value = (replace || !now ? line : now + '\n\n' + line).slice(0, BOOKING_MESSAGE_MAX);
+                const gap = box.value.indexOf('__');
+                if (gap !== -1) {
+                    box.focus();
+                    box.setSelectionRange(gap, gap + 2);
+                }
+            };
+            modal.querySelectorAll('[data-bk-starter]').forEach(btn => btn.addEventListener('click', () => {
+                const starter = BOOKING_MESSAGE_STARTERS[Number(btn.dataset.bkStarter)];
+                if (starter) addLine(modal.querySelector('#bk-msg-text'), starter.text, false);
+            }));
+            modal.querySelectorAll('[data-bk-reason]').forEach(btn => btn.addEventListener('click', () => {
+                const reason = BOOKING_DECLINE_REASONS[Number(btn.dataset.bkReason)];
+                if (!reason) return;
+                modal.querySelectorAll('[data-bk-reason]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+                const box = modal.querySelector('#bk-decline-text');
+                const typed = box.value.trim();
+                const replace = !typed || BOOKING_DECLINE_REASONS.some(r => r.text && r.text === typed);
+                if (reason.text) addLine(box, reason.text, replace);
+                else if (replace) box.value = '';
+                modal.querySelector('#bk-decline-rebook').checked = !!reason.rebook;
+            }));
+
+            const BUSY_LABELS = {
+                save: 'Saving…', confirm: 'Saving…', unconfirm: 'Saving…', remove: 'Removing…', 'book-in': 'Booking in…', missed: 'Sending…',
+                'send-message': 'Sending…', 'send-decline': 'Declining…'
+            };
             modal.addEventListener('click', async (e) => {
                 if (modal.dataset.busy) return;
                 if (e.target === modal || e.target.closest('[data-booking-close]')) { modal.remove(); return; }
                 const actionBtn = e.target.closest('[data-booking-action]');
                 if (!actionBtn || actionBtn.disabled) return;
                 const action = actionBtn.dataset.bookingAction;
-                if (action === 'edit') {
+                // Edit, Message customer and Decline open their part of the
+                // box. Cancel in the last two goes back to the booking; what
+                // was typed stays there until the box is closed.
+                if (action === 'edit' || action === 'message' || action === 'decline' || action === 'back') {
                     modal.querySelector('#bk-error').classList.add('hidden');
-                    setMode('edit');
+                    setMode(action === 'back' ? 'view' : action);
                     return;
                 }
                 if (action === 'cancel-edit') {
@@ -1448,7 +1566,8 @@
                 const label = actionBtn.innerHTML;
                 const setBusy = (busy) => {
                     if (busy) modal.dataset.busy = '1'; else delete modal.dataset.busy;
-                    buttons.forEach(b => { b.disabled = busy; });
+                    // A button drawn switched off (data-off) stays off.
+                    buttons.forEach(b => { b.disabled = busy || b.hasAttribute('data-off'); });
                     actionBtn.innerHTML = busy ? `<i class="fas fa-spinner fa-spin"></i> ${BUSY_LABELS[action] || 'Saving…'}` : label;
                 };
                 try {
@@ -1914,6 +2033,7 @@
                 const fresh = await tx.get(ref);
                 const data = fresh.exists ? { id: fresh.id, ...fresh.data() } : null;
                 if (!data || data.deleted === true || data.status === 'removed') throw new Error('this booking has been removed.');
+                if (data.status === 'declined') throw new Error('this booking has been declined.');
                 if (data.status === 'booked' || data.linkedRepairId) throw new Error('this booking is already booked in.');
                 if (mail && (!opened || (confirming && data.status && data.status !== 'pending')
                     || String(data.confirmationMailId || '') !== String(opened.confirmationMailId || '')
@@ -2173,6 +2293,226 @@
             };
         }
 
+        /* === MESSAGE CUSTOMER AND DECLINE ===
+           Two more emails from the booking box, asked for by the owner on
+           5 Dec 2026: a message in staff's own words (a customer asking
+           about the repair), and a decline, for a booking the shop can't
+           take. Both are drawn and written like the confirmation email: the
+           shared layout, the same transaction as the change to the booking,
+           and nothing in them taken from what the customer typed except a
+           name that reads as a name and a device that holds no link (see
+           greetingName and bookingEmailDevice). The fault the customer wrote
+           is never quoted: anyone can book with anyone's address, and these
+           emails go out from the shop's own Gmail.
+
+           A declined booking keeps the customer's details (the owner's call,
+           5 Dec 2026: they submitted the booking and agreed to the terms),
+           but its photos are deleted, as the booking terms promise. Its
+           status, 'declined', is not one that takes a drop-off time (see
+           HOLDING_STATUSES in server/submit-booking/index.js), so the time
+           is free again on the booking page within seconds.
+
+           ---- Wording: approved by the owner on 5 Dec 2026, so any change
+           to what the customer reads needs their OK again ---- */
+        const BOOKING_MESSAGE_MAX = 2000;
+        const BOOKING_SUBJECT_MAX = 120;
+        const BOOKING_MESSAGE_SIGNOFF = ['Thanks,', 'OnlineFix™'];
+        const BOOKING_MESSAGE_STARTERS = [
+            { label: 'Ask for more detail', text: 'Could you tell us a bit more about the problem? For example, when it started, and whether the device has been dropped or got wet.' },
+            { label: 'Ask for a photo', text: 'Could you reply to this email with a photo of the problem? It helps us make sure we have the right part ready.' },
+            { label: 'Give a price', text: 'The price for this repair is £__, including parts and labour.' },
+            { label: 'Part needs ordering', text: 'We\'ll need to order the part for this repair. We\'ll let you know as soon as it arrives.' }
+        ];
+        const BOOKING_DECLINE_REASONS = [
+            { label: 'Can\'t repair it', text: 'This isn\'t a repair we\'re able to take on.' },
+            { label: 'No parts', text: 'We can\'t get the parts needed for this repair at the moment.' },
+            { label: 'Time not free', text: 'We\'re not able to see you at that time, but you\'re welcome to book another time that suits you.', rebook: true },
+            { label: 'Other reason', text: '' }
+        ];
+
+        function bookingMessageSubject(w) {
+            return w ? `About your booking on ${w.date}` : 'About your booking';
+        }
+
+        // w: from OnlineFixEmail.ukWhen, or null. passed: the time has gone.
+        function bookingDeclineLead(w, passed) {
+            return `Thanks for booking with us. Unfortunately we can't take your booking${w ? ' for ' + w.full : ''}, so we've cancelled it` +
+                (passed ? '.' : ' and you don\'t need to come in.');
+        }
+
+        function bookingQuestionsLine(phone) {
+            return `If you have any questions, just reply to this email or call us on ${phone} (7 days, 10am to 10pm).`;
+        }
+        // ---- End of the approved wording ----
+
+        // What staff typed, tidied: Windows line ends made plain, spaces at
+        // line ends and blank lines at either end dropped, at most one blank
+        // line in a row. '' when nothing is left.
+        function cleanTypedText(raw) {
+            return String(raw || '').replace(/\r\n?/g, '\n').replace(/[ \t]+$/gm, '')
+                .replace(/\n{3,}/g, '\n\n').trim().slice(0, BOOKING_MESSAGE_MAX);
+        }
+
+        // A subject is one line: no line breaks or other control characters.
+        function cleanSubject(raw) {
+            return String(raw || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, BOOKING_SUBJECT_MAX);
+        }
+
+        // Typed text as email paragraphs: a blank line starts a new one, a
+        // single line break stays a line break.
+        function typedParagraphs(E, text) {
+            return text.split(/\n\n+/).map(block => {
+                const lines = block.split('\n');
+                return E.paragraph(E.join(...lines.flatMap((line, i) => i ? [E.br(), line] : [line])));
+            });
+        }
+
+        // The facts card both emails end with. w may be null.
+        function bookingFactRows(E, w, device, reference, whenLabel) {
+            return [
+                w && E.row(whenLabel, E.when(w.date, w.time)),
+                device && E.row('Device', device, { kind: 'strong' }),
+                E.row('Your reference', reference, { kind: 'ref' })
+            ];
+        }
+
+        function bookingFactLines(w, device, reference, whenLabel) {
+            return (w ? `${whenLabel}: ${w.full}\n` : '') +
+                (device ? `Device: ${device}\n` : '') +
+                `Your reference: ${reference}\n`;
+        }
+
+        function bookingMailDoc(booking, form, kind, subject, text, html) {
+            return {
+                ref: db.collection('mail').doc(),
+                data: {
+                    to: [form.email],
+                    replyTo: SHOP_EMAIL,
+                    message: { subject, text, html },
+                    meta: {
+                        kind,
+                        bookingId: booking.id,
+                        reference: bookingReference(booking),
+                        sentBy: currentUser ? currentUser.email : 'unknown',
+                        createdAt: firebase.firestore.Timestamp.now()
+                    }
+                }
+            };
+        }
+
+        /* The Message customer email. msg: { subject, text }, both already
+           cleaned (cleanSubject, cleanTypedText). */
+        function buildBookingMessageMail(booking, form, msg) {
+            const E = window.OnlineFixEmail;
+            if (!E) throw new Error('the email layout did not load; reload the page');
+            const w = E.ukWhen(form.preferredAt);
+            const name = greetingName(form.firstName) || 'there';
+            const device = bookingEmailDevice(form);
+            const reference = bookingReference(booking);
+            const shop = { name: 'OnlineFix™', address: BOOKING_SHOP_ADDRESS, phone: SHOP_PHONE, email: SHOP_EMAIL };
+            const termsUrl = SITE_URL + '/booking-terms.html';
+            const subject = msg.subject || bookingMessageSubject(w);
+            const hi = `Hi ${name},`;
+            const preheader = msg.text.replace(/\s+/g, ' ').slice(0, 110);
+
+            const html = E.layout({
+                subject,
+                preheader,
+                body: [
+                    E.heading('About your booking', { accent: 'booking', gap: 12 }),
+                    E.chip('Drop-off booking // Guildford'),
+                    E.paragraph(hi, { gap: 8 }),
+                    ...typedParagraphs(E, msg.text),
+                    E.spacer(6),
+                    E.factCard(bookingFactRows(E, w, device, reference, 'Your drop-off'), { gap: 20 }),
+                    E.paragraph(bookingQuestionsLine(shop.phone.replace(/ /g, '\u00a0'))),
+                    E.button(E.telHref(shop.phone), 'Call ' + shop.phone, { variant: 'secondary', gap: 26 }),
+                    E.paragraph(E.join(BOOKING_MESSAGE_SIGNOFF[0], E.br(), E.strong(BOOKING_MESSAGE_SIGNOFF[1])), { gap: 18 })
+                ],
+                footer: E.shopFooter(shop, [E.link(termsUrl, 'Booking terms', { color: E.colors.footText, bold: false, tap: true })])
+            });
+
+            const text = `${hi}\n\n${msg.text}\n\n` +
+                bookingFactLines(w, device, reference, 'Your drop-off') + '\n' +
+                bookingQuestionsLine(shop.phone) + '\n\n' +
+                `${BOOKING_MESSAGE_SIGNOFF.join('\n')}\n\n` +
+                `${shop.name} · ${shop.address}\n${shop.phone} · ${shop.email}\n` +
+                `Booking terms: ${termsUrl}\n`;
+
+            return { ...bookingMailDoc(booking, form, 'booking-message', subject, text, html), greeting: hi, subject };
+        }
+
+        /* The Decline email. d: { reason (cleaned, may be ''), rebook }. */
+        function buildBookingDeclinedMail(booking, form, d) {
+            const E = window.OnlineFixEmail;
+            if (!E) throw new Error('the email layout did not load; reload the page');
+            const w = E.ukWhen(form.preferredAt);
+            const passed = !!form.preferredAt && form.preferredAt <= new Date();
+            const name = greetingName(form.firstName) || 'there';
+            const device = bookingEmailDevice(form);
+            const reference = bookingReference(booking);
+            const shop = { name: 'OnlineFix™', address: BOOKING_SHOP_ADDRESS, phone: SHOP_PHONE, email: SHOP_EMAIL };
+            const bookUrl = SITE_URL + '/book/';
+            const termsUrl = SITE_URL + '/booking-terms.html';
+            const subject = w ? `We can't take your booking on ${w.date}` : 'We can\'t take your booking';
+            const preheader = `Sorry, we've had to cancel your drop-off${w ? ' on ' + w.full : ''}. Your reference: ${reference}.`;
+            const hi = `Hi ${name},`;
+            const lead = bookingDeclineLead(w, passed);
+
+            const html = E.layout({
+                subject,
+                preheader,
+                body: [
+                    E.heading('Booking declined', { accent: 'declined', gap: 12 }),
+                    E.chip('Drop-off booking // Guildford'),
+                    E.paragraph(hi, { gap: 8 }),
+                    E.paragraph(lead),
+                    ...(d.reason ? typedParagraphs(E, d.reason) : []),
+                    E.spacer(6),
+                    E.factCard(bookingFactRows(E, w, device, reference, 'Cancelled drop-off'), { gap: 20 }),
+                    d.rebook && E.button(bookUrl, 'Book a new time', { gap: 24 }),
+                    E.paragraph(bookingQuestionsLine(shop.phone.replace(/ /g, '\u00a0'))),
+                    E.button(E.telHref(shop.phone), 'Call ' + shop.phone, { variant: 'secondary', gap: 26 }),
+                    E.paragraph(E.join(BOOKING_MESSAGE_SIGNOFF[0], E.br(), E.strong(BOOKING_MESSAGE_SIGNOFF[1])), { gap: 18 })
+                ],
+                footer: E.shopFooter(shop, [E.link(termsUrl, 'Booking terms', { color: E.colors.footText, bold: false, tap: true })])
+            });
+
+            const text = `${hi}\n\n${lead}\n\n` +
+                (d.reason ? d.reason + '\n\n' : '') +
+                bookingFactLines(w, device, reference, 'Cancelled drop-off') + '\n' +
+                (d.rebook ? `Book a new time: ${bookUrl}\n\n` : '') +
+                bookingQuestionsLine(shop.phone) + '\n\n' +
+                `${BOOKING_MESSAGE_SIGNOFF.join('\n')}\n\n` +
+                `${shop.name} · ${shop.address}\n${shop.phone} · ${shop.email}\n` +
+                `Booking terms: ${termsUrl}\n`;
+
+            return { ...bookingMailDoc(booking, form, 'booking-declined', subject, text, html), greeting: hi, when: w ? w.full : '' };
+        }
+
+        // "07940 730537" -> "447940730537", the form wa.me wants; '' if
+        // there are no digits. As sendWhatsApp does for a job.
+        function whatsAppNumber(phone) {
+            let digits = String(phone || '').replace(/\D/g, '');
+            if (!digits) return '';
+            if (digits.startsWith('0')) digits = '44' + digits.substring(1);
+            else if (!digits.startsWith('44')) digits = '44' + digits;
+            return digits;
+        }
+
+        // Why a typed message cannot go yet, or ''.
+        function bookingMessageBlocker(text) {
+            if (!text) return 'Type a message first.';
+            if (text.includes('__')) return 'Fill in the gap (__) in the message first.';
+            return '';
+        }
+
+        function showBookingError(modal, text) {
+            const err = modal.querySelector('#bk-error');
+            err.textContent = text;
+            err.classList.remove('hidden');
+        }
+
         async function runBookingAction(opened, action, modal, setBusy, setMode) {
             // The board only holds bookings still waiting, so one booked in or
             // removed elsewhere drops out of it while its box is open here.
@@ -2221,6 +2561,71 @@
                     // saved changes: the board may not have caught up yet.
                     openBooking(bookingId, { booking: { ...booking, ...changes } });
                     showAlert('Booking saved.', 'success');
+                } else if (action === 'whatsapp') {
+                    // The same words, opened in WhatsApp to send from there.
+                    // Opened before anything that waits, or the iPad's
+                    // browser treats it as a pop-up and blocks it. Nothing
+                    // is saved: whether it was sent is up to WhatsApp.
+                    const text = cleanTypedText(modal.querySelector('#bk-msg-text').value);
+                    const why = bookingMessageBlocker(text);
+                    const number = whatsAppNumber(form.phone);
+                    if (why || !number) return showBookingError(modal, why || 'This booking has no phone number.');
+                    const hi = `Hi ${greetingName(form.firstName) || 'there'},`;
+                    safeOpen(`https://wa.me/${number}?text=${encodeURIComponent(`${hi}\n\n${text}\n\n${BOOKING_MESSAGE_SIGNOFF.join('\n')}`)}`);
+                    showAlert('WhatsApp opened with your message. Press send in WhatsApp.', 'info');
+                } else if (action === 'send-message') {
+                    const text = cleanTypedText(modal.querySelector('#bk-msg-text').value);
+                    const subject = cleanSubject(modal.querySelector('#bk-msg-subject').value);
+                    const why = bookingMessageBlocker(text) || (isValidEmail(form.email) ? '' : 'This booking has no valid email address.')
+                        || (window.OnlineFixEmail ? '' : 'The email layout did not load. Reload the page to send this email.');
+                    if (why) return showBookingError(modal, why);
+                    const mail = buildBookingMessageMail(booking, form, { subject, text });
+                    setBusy(true);
+                    const now = firebase.firestore.Timestamp.now();
+                    const entry = { kind: 'email', at: now, to: form.email, subject: mail.subject, text, mailId: mail.ref.id };
+                    const changes = {
+                        messages: firebase.firestore.FieldValue.arrayUnion(entry),
+                        lastMessagedAt: now,
+                        updatedAt: now,
+                        updatedBy: currentUser ? currentUser.email : 'unknown'
+                    };
+                    await updateOpenBooking(bookingId, changes, mail, opened);
+                    // The box goes back to the booking, with the message
+                    // now in its list.
+                    openBooking(bookingId, { booking: { ...booking, ...changes, messages: [...bookingMessages(booking), entry] } });
+                    showAlert(`Your message is queued to ${form.email}. Their reply will come to the shop Gmail.`, 'success');
+                } else if (action === 'send-decline') {
+                    const reason = cleanTypedText(modal.querySelector('#bk-decline-text').value);
+                    if (reason.includes('__')) return showBookingError(modal, 'Fill in the gap (__) in the message first.');
+                    const box = modal.querySelector('#bk-decline-email');
+                    emailing = !!box && box.checked && !box.disabled && isValidEmail(form.email) && !!window.OnlineFixEmail;
+                    const mail = emailing
+                        ? buildBookingDeclinedMail(booking, form, { reason, rebook: modal.querySelector('#bk-decline-rebook').checked })
+                        : null;
+                    const hasPhotos = Array.isArray(booking.photoPaths) && booking.photoPaths.length > 0;
+                    const whenText = form.preferredAt ? ` for ${formatBookingTime(firebase.firestore.Timestamp.fromDate(form.preferredAt))}` : '';
+                    if (!confirm(`Decline ${form.customerName}'s booking${whenText}?\n\n` +
+                        (mail ? `The email goes to ${form.email} and starts "${mail.greeting}".` : 'The customer is NOT emailed.') +
+                        ` The time becomes free on the booking page and the booking leaves the board.${hasPhotos ? ' Its photos are deleted.' : ''} This can't be undone.`)) return;
+                    setBusy(true);
+                    const now = firebase.firestore.Timestamp.now();
+                    const changes = {
+                        status: 'declined',
+                        declinedAt: now,
+                        declineReason: reason,
+                        updatedAt: now,
+                        updatedBy: currentUser ? currentUser.email : 'unknown'
+                    };
+                    if (mail) Object.assign(changes, { declineEmailedAt: now, declineEmailedTo: form.email, declineMailId: mail.ref.id });
+                    await updateOpenBooking(bookingId, changes, mail, opened);
+                    modal.remove();
+                    // As Remove does, after the booking is marked, so one
+                    // booked in meanwhile keeps its photos. The customer's
+                    // details stay on the booking.
+                    const photosLeft = await deleteBookingPhotos(booking);
+                    const done = mail ? `Booking declined, and the email is queued to ${form.email}.` : 'Booking declined. The customer was not emailed.';
+                    if (photosLeft) showAlert(`${done} Its photos could not be deleted (${photosLeft}). They are in Firebase Storage under ${bookingPhotoFolder(booking)}/.`, 'error', { sticky: true });
+                    else showAlert(`${done} The time is free again on the booking page.`, 'success');
                 } else if (action === 'missed') {
                     const err = modal.querySelector('#bk-error');
                     const why = missedEmailBlocker(form.email, form.preferredAt, form.phone);
@@ -2316,9 +2721,13 @@
                 // box is out of date).
                 const message = action === 'missed'
                     ? `Could not send the missed appointment email: ${errorText(error)}. Nothing was sent.`
+                    : action === 'send-message'
+                    ? `Could not send your message: ${errorText(error)}. Nothing was sent.`
+                    : action === 'send-decline'
+                    ? `Could not decline: ${errorText(error)}. Nothing was saved or sent.`
                     : emailing
                     ? `Could not confirm: ${errorText(error)}. Nothing was saved or sent.` +
-                      (/has been removed|already booked in|another tab or on another device/.test(errorText(error)) ? '' : ' To confirm without the email, untick the email box and press Confirm booking again.')
+                      (/has been removed|has been declined|already booked in|another tab or on another device/.test(errorText(error)) ? '' : ' To confirm without the email, untick the email box and press Confirm booking again.')
                     : '';
                 const err = modal.isConnected && modal.querySelector('#bk-error');
                 if (err) {
@@ -2419,6 +2828,7 @@
                 const fresh = await tx.get(bookingRef);
                 const data = fresh.exists ? fresh.data() : null;
                 if (!data || data.deleted === true || data.status === 'removed') throw new Error('this booking has been removed.');
+                if (data.status === 'declined') throw new Error('this booking has been declined.');
                 if (data.status === 'booked' || data.linkedRepairId) throw new Error('this booking is already booked in.');
                 repair.bookingPhotoPaths = Array.isArray(data.photoPaths) ? data.photoPaths : [];
                 repair.leadSource = leadSourceOf(data);

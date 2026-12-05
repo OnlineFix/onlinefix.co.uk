@@ -3002,6 +3002,9 @@
 
         #booking-modal .booking-actions {
             margin-top: 1rem;
+            /* A second row of buttons sits on the right, under the first,
+               with Book in last, where it is on one row. */
+            justify-content: flex-end;
         }
 
         .booking-form-grid {
@@ -3019,10 +3022,130 @@
         }
 
         /* The booking box opens as a page to read, with Edit to change the
-           details. data-mode on the box says which half shows. */
-        #booking-modal[data-mode="view"] .bk-edit-only,
-        #booking-modal[data-mode="edit"] .bk-view-only {
+           details, and Message customer and Decline to write to the
+           customer. data-mode on the box says which part shows. */
+        #booking-modal:not([data-mode="view"]) .bk-view-only,
+        #booking-modal:not([data-mode="edit"]) .bk-edit-only,
+        #booking-modal:not([data-mode="message"]) .bk-message-only,
+        #booking-modal:not([data-mode="decline"]) .bk-decline-only {
             display: none;
+        }
+
+        /* Message customer and Decline: the email as the customer will
+           read it, with the shop's own lines greyed round the box to type
+           in. */
+        .bk-compose__intro {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .bk-compose__warn {
+            color: var(--warning);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .bk-compose__note {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            line-height: 1.45;
+            margin-bottom: 1rem;
+        }
+
+        .bk-starters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .bk-starter {
+            min-height: 44px;
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-elevated);
+            color: var(--text-main);
+            font: inherit;
+            font-size: 0.85rem;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .bk-starter:hover,
+        .bk-starter:focus-visible {
+            border-color: var(--accent-cyan);
+        }
+
+        .bk-starter[aria-pressed="true"] {
+            background: rgba(0, 228, 255, 0.15);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .bk-letter {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--bg-base);
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .bk-letter__fixed {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            padding: 0.25rem 0.25rem 0.5rem;
+        }
+
+        .bk-letter .form-textarea {
+            width: 100%;
+            margin-bottom: 0.5rem;
+            /* 16px, so the iPad does not zoom in on it. */
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* Messages already emailed, under the fault. */
+        .bk-msgs {
+            display: grid;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .bk-msg {
+            border-left: 3px solid var(--accent-cyan);
+            background: var(--bg-base);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            padding: 0.6rem 0.9rem;
+        }
+
+        .bk-msg__meta {
+            font-size: 0.75rem;
+            color: var(--text-dark);
+            overflow-wrap: anywhere;
+        }
+
+        .bk-msg__subject {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 0.15rem;
+            overflow-wrap: anywhere;
+        }
+
+        .bk-msg__text {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-top: 0.25rem;
+        }
+
+        .booking-chip--messaged {
+            background: rgba(0, 228, 255, 0.15);
+            color: var(--accent-cyan);
         }
 
         .booking-modal-content:focus {
@@ -3350,6 +3473,11 @@
 
             #booking-modal[data-mode="edit"] .booking-actions {
                 grid-template-columns: 1fr;
+            }
+
+            /* "Message customer" as "Message", so it keeps to one line. */
+            #booking-modal .bk-wide-only {
+                display: none;
             }
 
             #booking-modal .booking-actions .btn {
@@ -3918,7 +4046,7 @@
         </div>
     </div>
 
-    <script src="/admin/dashboard.js?v=20261129"></script>
+    <script src="/admin/dashboard.js?v=20261205"></script>
 </body>
 
 </html>
