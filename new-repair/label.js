@@ -31,6 +31,7 @@
     }
     var db = firebase.firestore();
     var auth = firebase.auth();
+    if (window.StaffSession) window.StaffSession.start(auth, db);
 
     function $(sel, root) { return (root || document).querySelector(sel); }
 

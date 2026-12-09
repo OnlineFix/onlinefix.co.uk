@@ -87,6 +87,14 @@
             console.warn('Auth persistence set failed:', err);
         });
 
+        // Sign-ins run out after 12 hours and can all be ended at once; see
+        // staff-session.js for why.
+        if (window.StaffSession) {
+            StaffSession.start(auth, db, {
+                onWarn: (message) => showAlert(message, 'error', { sticky: true })
+            });
+        }
+
         // Global variables
         let currentUser = null;
         let allRepairs = [];
@@ -452,6 +460,30 @@
                the next person at the shop computer. A reload is the one clear
                that cannot miss anything. */
             auth.signOut().finally(() => window.location.reload());
+        }
+
+        /* For a lost device, or anything that looks wrong: every sign-in made
+           before this moment stops counting, on every device, this one
+           included. The rules do the refusing (isAdmin() in firestore.rules);
+           staff-session.js signs each open page out and says why. */
+        async function signOutEverywhere() {
+            if (!window.StaffSession) return;
+            if (!confirm('Sign out every device now?\n\n' +
+                'Every phone, tablet and computer signed in to the dashboard, this one included, ' +
+                'is signed out straight away, and so is anyone using a copied sign-in. ' +
+                'You then sign in again with your password and 6-digit code.\n\n' +
+                'If you think a device has a virus or someone knows the password, ' +
+                'change the password afterwards as well.')) return;
+            try {
+                stopListening();
+                await StaffSession.signOutEverywhere();
+            } catch (error) {
+                console.error('Sign out everywhere failed:', error);
+                showAlert('Could not sign out every device. Check the internet and try again. ' +
+                    'If it keeps failing, change the dashboard password: that ends every sign-in within an hour.',
+                    'error', { sticky: true });
+                loadDashboardData();
+            }
         }
 
         // The live listeners are refused the moment the account signs out,
@@ -5482,6 +5514,7 @@
             // Page furniture
             toggleSidebar: () => toggleSidebar(),
             logout: () => logout(),
+            signOutEverywhere: () => signOutEverywhere(),
             toggleKeyboardHelp: () => document.getElementById('kbd-panel').classList.toggle('hidden'),
             dismissToast: (e, el) => dismissToast(el.parentElement),
             closeModal: (e, el) => el.closest('.modal').remove(),
