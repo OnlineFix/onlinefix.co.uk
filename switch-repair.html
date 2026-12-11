@@ -844,6 +844,45 @@
                 padding: 0.9rem 1rem;
             }
     }
+
+        /* See-through tiles: the same grid as the page header, with blue dots
+           floating up through it (core.js spawns them in anything with
+           data-float-dots). Same look as the console page's platform
+           buttons, but these tiles are not links, so they don't move. */
+        .consoles-section .consoles-grid > .console-item {
+            background:
+                linear-gradient(90deg, var(--hex-grid) 1px, transparent 1px) 0 0,
+                linear-gradient(180deg, var(--hex-grid) 1px, transparent 1px) 0 0;
+            background-size: 40px 40px;
+            background-color: var(--hex-concrete);
+            overflow: hidden;
+        }
+
+        /* Keep the words, icon and corner label above the floating dots */
+        .consoles-section .consoles-grid > .console-item > :not(.float-dot),
+        .consoles-section .consoles-grid > .console-item::before {
+            position: relative;
+            z-index: 2;
+        }
+
+        .consoles-section .consoles-grid > .console-item::before {
+            position: absolute;
+        }
+
+        .consoles-section .console-icon {
+            color: var(--hex-accent);
+        }
+
+        /* Dots inside a tile only need to rise through a short box */
+        .console-item .float-dot {
+            animation-name: tile-float-up;
+            animation-duration: 5s;
+        }
+
+        @keyframes tile-float-up {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(-240px) rotate(90deg); opacity: 0; }
+        }
     </style>
 </head>
 
@@ -869,7 +908,6 @@
                         <li><a href="macbook-repair.html">MacBook Repair</a></li>
                         <li><a href="pc-repair.html">PC Repair</a></li>
                         <li><a href="tablet-repair.html">Tablet Repair</a></li>
-                        <li><a href="data-recovery.html">Data Recovery</a></li>
                     </ul>
                 </li>
                 <li><a href="about.html" class="nav-link">About</a></li>
@@ -913,19 +951,19 @@
                 <p class="section-subtitle fade-in">Every Nintendo Switch Model</p>
                 <div class="scroll-hint" aria-hidden="true">SCROLL &rarr;</div>
                 <div class="consoles-grid">
-                    <div class="console-item fade-in">
+                    <div class="console-item fade-in" data-float-dots="0.12">
                         <div class="console-icon"><i class="fas fa-gamepad" aria-hidden="true"></i></div>
                         <div class="console-name">Switch (2017 Original)</div>
                     </div>
-                    <div class="console-item fade-in">
+                    <div class="console-item fade-in" data-float-dots="0.12">
                         <div class="console-icon"><i class="fas fa-gamepad" aria-hidden="true"></i></div>
                         <div class="console-name">Switch (2019 V2)</div>
                     </div>
-                    <div class="console-item fade-in">
+                    <div class="console-item fade-in" data-float-dots="0.12">
                         <div class="console-icon"><i class="fas fa-gamepad" aria-hidden="true"></i></div>
                         <div class="console-name">Switch OLED</div>
                     </div>
-                    <div class="console-item fade-in">
+                    <div class="console-item fade-in" data-float-dots="0.12">
                         <div class="console-icon"><i class="fas fa-gamepad" aria-hidden="true"></i></div>
                         <div class="console-name">Switch Lite</div>
                     </div>

@@ -1141,6 +1141,45 @@
                 padding: 0.9rem 1rem;
             }
     }
+
+        /* See-through tiles: the same grid as the page header, with blue dots
+           floating up through it (core.js spawns them in anything with
+           data-float-dots). Same look as the console page's platform
+           buttons, but these tiles are not links, so they don't move. */
+        .models-section .models-grid > .model-item {
+            background:
+                linear-gradient(90deg, var(--hex-grid) 1px, transparent 1px) 0 0,
+                linear-gradient(180deg, var(--hex-grid) 1px, transparent 1px) 0 0;
+            background-size: 40px 40px;
+            background-color: var(--hex-concrete);
+            overflow: hidden;
+        }
+
+        /* Keep the words, icon and corner label above the floating dots */
+        .models-section .models-grid > .model-item > :not(.float-dot),
+        .models-section .models-grid > .model-item::before {
+            position: relative;
+            z-index: 2;
+        }
+
+        .models-section .models-grid > .model-item::before {
+            position: absolute;
+        }
+
+        .models-section .model-icon {
+            color: var(--hex-accent);
+        }
+
+        /* Dots inside a tile only need to rise through a short box */
+        .model-item .float-dot {
+            animation-name: tile-float-up;
+            animation-duration: 5s;
+        }
+
+        @keyframes tile-float-up {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(-240px) rotate(90deg); opacity: 0; }
+        }
     </style>
     <style>
         .bench-section{padding:4rem 0;background:var(--hex-white);border-top:2px solid var(--hex-black)}
@@ -1174,7 +1213,6 @@
                         <li><a href="macbook-repair.html">MacBook Repair</a></li>
                         <li><a href="pc-repair.html">PC Repair</a></li>
                         <li><a href="tablet-repair.html">Tablet Repair</a></li>
-                        <li><a href="data-recovery.html">Data Recovery</a></li>
                     </ul>
                 </li>
                 <li><a href="about.html" class="nav-link">About</a></li>
@@ -1219,22 +1257,22 @@
                 <h2 class="section-title fade-in" id="models-heading">SYSTEMS WE REPAIR</h2>
                 <p class="section-subtitle fade-in">Every Desktop &amp; PC Type Supported</p>
                 <div class="models-grid">
-                    <div class="model-item fade-in">
+                    <div class="model-item fade-in" data-float-dots="0.12">
                         <div class="model-icon"><i class="fas fa-gamepad" aria-hidden="true"></i></div>
                         <div class="model-name">Gaming PCs</div>
                         <div class="model-years">Custom Builds &amp; Branded</div>
                     </div>
-                    <div class="model-item fade-in">
+                    <div class="model-item fade-in" data-float-dots="0.12">
                         <div class="model-icon"><i class="fas fa-laptop" aria-hidden="true"></i></div>
                         <div class="model-name">Laptops</div>
                         <div class="model-years">HP, Dell, Lenovo, Apple</div>
                     </div>
-                    <div class="model-item fade-in">
+                    <div class="model-item fade-in" data-float-dots="0.12">
                         <div class="model-icon"><i class="fas fa-desktop" aria-hidden="true"></i></div>
                         <div class="model-name">Desktop PCs</div>
                         <div class="model-years">Dell, HP, Lenovo, Acer</div>
                     </div>
-                    <div class="model-item fade-in">
+                    <div class="model-item fade-in" data-float-dots="0.12">
                         <div class="model-icon"><i class="fas fa-microchip" aria-hidden="true"></i></div>
                         <div class="model-name">Custom Builds</div>
                         <div class="model-years">Upgrades &amp; New Builds</div>
