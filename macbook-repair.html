@@ -563,6 +563,45 @@
         .emergency-btn { font-size: 0.8rem; padding: 0.9rem 1rem; }
         .faq-question { font-size: 0.8rem; padding: 0.9rem 1rem; }
     }
+
+        /* See-through tiles: the same grid as the page header, with blue dots
+           floating up through it (core.js spawns them in anything with
+           data-float-dots). Same look as the console page's platform
+           buttons, but these tiles are not links, so they don't move. */
+        .models-section .models-grid > .model-item {
+            background:
+                linear-gradient(90deg, var(--hex-grid) 1px, transparent 1px) 0 0,
+                linear-gradient(180deg, var(--hex-grid) 1px, transparent 1px) 0 0;
+            background-size: 40px 40px;
+            background-color: var(--hex-concrete);
+            overflow: hidden;
+        }
+
+        /* Keep the words, icon and corner label above the floating dots */
+        .models-section .models-grid > .model-item > :not(.float-dot),
+        .models-section .models-grid > .model-item::before {
+            position: relative;
+            z-index: 2;
+        }
+
+        .models-section .models-grid > .model-item::before {
+            position: absolute;
+        }
+
+        .models-section .model-icon {
+            color: var(--hex-accent);
+        }
+
+        /* Dots inside a tile only need to rise through a short box */
+        .model-item .float-dot {
+            animation-name: tile-float-up;
+            animation-duration: 5s;
+        }
+
+        @keyframes tile-float-up {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(-240px) rotate(90deg); opacity: 0; }
+        }
     </style>
 </head>
 <body>
@@ -587,7 +626,6 @@
                         <li><a href="macbook-repair.html">MacBook Repair</a></li>
                         <li><a href="pc-repair.html">PC Repair</a></li>
                         <li><a href="tablet-repair.html">Tablet Repair</a></li>
-                        <li><a href="data-recovery.html">Data Recovery</a></li>
                     </ul>
                 </li>
                 <li><a href="about.html" class="nav-link">About</a></li>
@@ -629,22 +667,22 @@
                 <p class="section-subtitle fade-in">Every MacBook Generation Supported</p>
                 <div class="scroll-hint" aria-hidden="true">SCROLL &rarr;</div>
                 <div class="models-grid">
-                    <div class="model-item fade-in">
+                    <div class="model-item fade-in" data-float-dots="0.12">
                         <div class="model-icon"><i class="fas fa-laptop" aria-hidden="true"></i></div>
                         <div class="model-name">MacBook Pro</div>
                         <div class="model-years">2012 &ndash; 2024 (Intel &amp; M-Series)</div>
                     </div>
-                    <div class="model-item fade-in">
+                    <div class="model-item fade-in" data-float-dots="0.12">
                         <div class="model-icon"><i class="fas fa-laptop" aria-hidden="true"></i></div>
                         <div class="model-name">MacBook Air</div>
                         <div class="model-years">2013 &ndash; 2024 (Intel &amp; M-Series)</div>
                     </div>
-                    <div class="model-item fade-in">
+                    <div class="model-item fade-in" data-float-dots="0.12">
                         <div class="model-icon"><i class="fas fa-laptop" aria-hidden="true"></i></div>
                         <div class="model-name">MacBook 12&quot;</div>
                         <div class="model-years">2015 &ndash; 2017 (Retina)</div>
                     </div>
-                    <div class="model-item fade-in">
+                    <div class="model-item fade-in" data-float-dots="0.12">
                         <div class="model-icon"><i class="fas fa-desktop" aria-hidden="true"></i></div>
                         <div class="model-name">iMac / Mac Mini</div>
                         <div class="model-years">Select Models Supported</div>
