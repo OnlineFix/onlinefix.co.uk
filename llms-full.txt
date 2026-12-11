@@ -10,7 +10,7 @@ Key facts:
 - Payment: cash or bank transfer only — credit and debit cards, Apple Pay and Google Pay are not accepted. Payment is due on collection, after you have checked the repair. Invoices are available on request.
 - Warranty: 90-day warranty on all repairs.
 - Turnaround: most repairs same-day or within 24–48 hours, on-site at the Guildford workshop (devices are not sent away). Complex board-level work or data recovery can take 1–2 weeks.
-- Specialities: board-level micro-soldering, PS5/PS4/Xbox HDMI port replacement (PS5 HDMI £80), Blue Light of Death repair, MacBook logic board repair, data recovery.
+- Specialities: board-level micro-soldering, PS5/PS4/Xbox HDMI port replacement (PS5 HDMI £90), Blue Light of Death repair, MacBook logic board repair, data recovery.
 - Rating: 5.0 stars from 190+ Google reviews.
 
 This document is generated from the structured data on onlinefix.co.uk and contains the full service catalogue, prices and FAQs in one file. A shorter index lives at https://onlinefix.co.uk/llms.txt.
@@ -57,7 +57,7 @@ OnlineFix is located at 13 Quarry Street, Guildford, Surrey (GU1 3UY). We serve 
 
 **My console won't show video on the TV — what's wrong?**
 
-This is usually a damaged HDMI port — the connector can be physically damaged or have pins broken off the board. It's one of our most common repairs. PS5 and Xbox Series X HDMI port replacement is £80.
+This is usually a damaged HDMI port — the connector can be physically damaged or have pins broken off the board. It's one of our most common repairs. PS5 and Xbox Series X HDMI port replacement is £90, and Xbox Series S is £70.
 
 **Why does my PS5 shut down randomly?**
 
@@ -74,30 +74,30 @@ Electronics repair services in Guildford: phone, laptop, PC, tablet & console re
 - Smartphone Repair. Expert repair for all smartphone brands including iPhone and Samsung
 - Laptop Repair. Complete laptop repair for MacBook, Dell, HP, Lenovo, and ASUS
 - Tablet Repair. Professional tablet repair for iPad, Samsung Galaxy Tab, and Surface
-- Gaming Console Repair. PlayStation, Xbox, and Nintendo Switch repair services
+- Gaming Console Repair. PlayStation, Xbox, Nintendo Switch and Steam Deck repair services
 - Desktop PC Repair. Desktop computer repair, upgrades, and custom builds
 - Data Recovery. Professional data recovery for damaged hard drives, SSDs, and phones
 
-## Console Repair Guildford | PS5, Xbox & Switch Fix | OnlineFix™
+## Console Repair Guildford | PS5, Xbox, Switch & Steam Deck | OnlineFix™
 
 URL: https://onlinefix.co.uk/console-repair.html
 
-PS5, Xbox & Switch repair in Guildford. HDMI ports from £60, deep cleans from £30, board-level fixes. Same-day, 90-day warranty. Call 07940 730537.
+PS5, Xbox, Switch & Steam Deck repair in Guildford. HDMI ports from £60, overheating & loud fan fixes from £60, board-level repairs. Same-day, 90-day warranty. Call 07940 730537.
 
 ### Prices
 
 - HDMI Port Replacement — from £60. Professional HDMI port replacement for PlayStation 5, PS4, Xbox Series X/S and Xbox One consoles with no video output
 - Disk Drive Repair & Replacement — from £55. Console disk drive repair for games not reading, ejecting issues, or grinding noises on PS5, PS4 and Xbox consoles
 - Power Supply & Blue Light of Death Repair — from £35. Console power supply diagnosis and repair for consoles that won't turn on, Blue Light of Death, random shutdowns, or blinking light issues.
-- Overheating & Thermal Repair — from £30. Deep cleaning, thermal paste replacement and fan repair for overheating PlayStation and Xbox consoles
-- Nintendo Switch Repair — from £30. Screen replacement, charging port repair and dock troubleshooting for Nintendo Switch and Switch OLED
-- Xbox Series X/S & Xbox One Repair — from £30. HDMI port replacement, disk drive repair, overheating fixes and power supply repair for Xbox Series X, Xbox Series S and Xbox One consoles in Guildford, Surrey
+- Overheating & Thermal Repair — from £60. Deep cleaning, thermal paste replacement and fan repair for overheating PlayStation, Xbox, Nintendo Switch and Steam Deck consoles
+- Joystick Drift & Controller Repair — from £30. Analogue stick replacement for Nintendo Switch Joy-Cons and Steam Deck thumbsticks, plus PS5 DualSense and Xbox controller repair
+- Handheld Console Screen & Charging Port Repair — from £60. Cracked screen replacement and USB-C charging port repair for Nintendo Switch, Switch OLED, Switch Lite and Steam Deck
 
 ### Frequently asked questions
 
 **How much does a PS5 HDMI port replacement cost?**
 
-PS5 HDMI port replacement at OnlineFix Guildford costs £80. Console HDMI port replacement starts from £60 for other models. The price includes the replacement port, professional micro-soldering, and full testing. Most HDMI repairs are completed within 24-48 hours. A £20 diagnostic fee applies and is credited towards your repair if you go ahead. All repairs include a 90-day warranty.
+PS5 HDMI port replacement at OnlineFix Guildford costs £90. Xbox Series X is also £90 (including a thermal paste redo), Xbox Series S is £70, and PS4 starts from £60. The price includes the replacement port, professional micro-soldering, and full testing. Most HDMI repairs are completed within 24-48 hours. A £20 diagnostic fee applies and is credited towards your repair if you go ahead. All repairs include a 90-day warranty.
 
 **Why is my PlayStation not turning on?**
 
@@ -111,9 +111,9 @@ Yes, we repair console disk drives that won't accept, read, or eject discs. Comm
 
 Most console repairs at OnlineFix Guildford are completed same-day or within 1-3 days depending on the issue. Simple fixes like thermal paste replacement or cleaning are often same-day. HDMI port replacement and board-level repairs typically take 24-48 hours. Unlike chains like CeX or Timpson who send consoles away for weeks, we repair on-site in Guildford. Call ahead to book a drop-off time.
 
-**Do you repair Xbox and Nintendo Switch as well?**
+**Do you repair Xbox, Nintendo Switch and Steam Deck as well?**
 
-Yes, OnlineFix repairs all major gaming consoles including PlayStation 5, PS4, PS3, Xbox Series X/S, Xbox One, Nintendo Switch and Switch OLED. We handle HDMI ports, disk drives, power issues, overheating, and more.
+Yes, OnlineFix repairs all major gaming consoles including PlayStation 5, PS4, Xbox Series X/S, Xbox One, Nintendo Switch, Switch OLED, Switch Lite and Steam Deck. We handle HDMI ports, disk drives, power issues, overheating, joystick drift, screens and charging ports. Each platform has its own page with full prices: PlayStation, Xbox, Nintendo Switch and Steam Deck repair.
 
 **Is there a warranty on console repairs?**
 
@@ -121,34 +121,35 @@ Yes, all console repairs at OnlineFix come with a 90-day warranty. We stand behi
 
 **Do you offer a console cleaning service?**
 
-Yes, OnlineFix offers professional deep cleaning for PS5, PS4, Xbox, and Nintendo Switch consoles. We fully disassemble the console, clean all internal components, remove dust buildup, replace thermal paste, and reassemble with thorough testing. A deep clean helps prevent overheating and extends your console's lifespan. Same-day service available at our Guildford shop.
+Yes, OnlineFix offers professional deep cleaning for PS5, PS4, Xbox, Nintendo Switch and Steam Deck consoles. We fully disassemble the console, clean all internal components, remove dust buildup, replace thermal paste, and reassemble with thorough testing. A PS4 deep clean is £50, PS5 £70 (with fresh liquid metal), Xbox Series S £60 and Xbox Series X £70. A deep clean helps prevent overheating and extends your console's lifespan. Same-day service available at our Guildford shop.
 
 **Where can I get my PS5 HDMI port fixed near Guildford?**
 
-OnlineFix in Guildford, Surrey specialises in PS5 HDMI port replacement using professional micro-soldering equipment. We serve customers from Guildford, Woking, Godalming, Farnham, and across Surrey. PS5 HDMI port repair costs £80 with a 90-day warranty and no fix, no fee policy. Call 07940 730537 to book a drop-off.
+OnlineFix in Guildford, Surrey specialises in PS5 HDMI port replacement using professional micro-soldering equipment. We serve customers from Guildford, Woking, Godalming, Farnham, and across Surrey. PS5 HDMI port repair costs £90 with a 90-day warranty and no fix, no fee policy. Call 07940 730537 to book a drop-off.
 
-## PS5 & PS4 Repair in Guildford | HDMI &pound;80 | OnlineFix™
+## PS5 & PS4 Repair in Guildford | HDMI &pound;90 | OnlineFix™
 
 URL: https://onlinefix.co.uk/playstation-repair.html
 
-PlayStation repair in Guildford, Surrey. PS5 HDMI port &pound;80, disk drive &pound;110, deep clean & thermal paste &pound;70, Blue Light of Death from &pound;90. Same-day, 90-day warranty. Book online.
+PlayStation repair in Guildford, Surrey. PS5 HDMI port &pound;90, disk drive from &pound;110, deep clean &pound;70 (PS4 &pound;50), Blue Light of Death from &pound;90. Same-day, 90-day warranty. Book online.
 
 ### Prices
 
-- PS5 HDMI Port Replacement — £80. Professional micro-soldering HDMI port replacement for PlayStation 5 consoles with no video output, flickering, or signal loss. Full 4K HDR testing included.
-- PS5 Disk Drive Repair — £110. PS5 disk drive repair for games not reading, ejecting issues, or grinding noises. Drive pairing with motherboard maintained during repair.
+- PS5 HDMI Port Replacement — £90. Professional micro-soldering HDMI port replacement for PlayStation 5 consoles with no video output, flickering, or signal loss. Full 4K HDR testing included.
+- PS5 Disk Drive Repair — from £110. PS5 disk drive repair for games not reading, ejecting issues, or grinding noises. Drive pairing with motherboard maintained during repair.
 - PlayStation Blue Light of Death Repair — from £90. PS5 and PS4 power supply diagnosis and repair for Blue Light of Death, consoles that won't turn on, random shutdowns, and blinking light issues.
-- PS5 Deep Clean & Thermal Paste — £70. Full PS5 teardown, deep cleaning, thermal paste replacement with premium compound, and fan service to fix overheating and loud fan noise.
+- PS5 Deep Clean & Liquid Metal — £70. Full PS5 teardown, deep cleaning, fresh liquid metal on the APU, and fan service to fix overheating and loud fan noise.
+- PS4 Deep Clean & Thermal Paste — £50. Full PS4 teardown, deep cleaning, fresh thermal paste, and fan service to fix overheating and loud fan noise.
 
 ### Frequently asked questions
 
 **How much does a PlayStation repair cost?**
 
-PlayStation repair costs at OnlineFix Guildford depend on the model and issue. For PS5: HDMI port replacement is £80, disk drive repair £110, Blue Light of Death from £90, and deep cleaning with thermal paste £70. PS4 repairs start lower — HDMI from £60, deep clean from £30. A £20 diagnostic fee applies and is credited towards your repair if you go ahead. All PlayStation repairs include a 90-day warranty.
+PlayStation repair costs at OnlineFix Guildford depend on the model and issue. For PS5: HDMI port replacement is £90, disk drive repair from £110, Blue Light of Death from £90, and a deep clean with fresh liquid metal £70. PS4 repairs start lower — HDMI from £60, and a deep clean with fresh thermal paste is £50. A £20 diagnostic fee applies and is credited towards your repair if you go ahead. All PlayStation repairs include a 90-day warranty.
 
 **How much does a PS5 HDMI port replacement cost?**
 
-PS5 HDMI port replacement at OnlineFix Guildford costs £80. The price includes the replacement port, professional micro-soldering, and full 4K HDR output testing. Most PS5 HDMI repairs are completed within 24-48 hours. PS4 HDMI port replacement starts from £60. All repairs include a 90-day warranty and no fix, no fee policy.
+PS5 HDMI port replacement at OnlineFix Guildford costs £90. The price includes the replacement port, professional micro-soldering, and full 4K HDR output testing. Most PS5 HDMI repairs are completed within 24-48 hours. PS4 HDMI port replacement starts from £60. All repairs include a 90-day warranty and no fix, no fee policy.
 
 **How long does a PlayStation repair take?**
 
@@ -156,7 +157,7 @@ Most PlayStation repairs at OnlineFix are completed same-day or within 24-48 hou
 
 **Do you repair PS4 as well as PS5?**
 
-Yes, OnlineFix repairs all PlayStation models including PS5, PS5 Slim, PS5 Pro, PS4, PS4 Pro, PS4 Slim, and PS3. Many issues like HDMI port failures, overheating, disk drive faults, and Blue Light of Death affect multiple PlayStation generations. We have specific experience with each model's hardware quirks. All repairs include a 90-day warranty.
+Yes, OnlineFix repairs all PlayStation models including PS5, PS5 Slim, PS5 Pro, PS4, PS4 Pro and PS4 Slim. Many issues like HDMI port failures, overheating, disk drive faults, and Blue Light of Death affect multiple PlayStation generations. We have specific experience with each model's hardware quirks. All repairs include a 90-day warranty.
 
 **Can you fix a PlayStation Blue Light of Death?**
 
@@ -168,30 +169,32 @@ Currys offers PlayStation repairs through their Team Knowhow service, but they t
 
 **Where can I get my PlayStation repaired in Guildford?**
 
-OnlineFix in Guildford, Surrey is a specialist PlayStation repair shop using professional micro-soldering equipment. We repair PS5, PS4, and PS3 consoles. We handle HDMI port replacement, disk drive repair, Blue Light of Death, overheating, and deep cleaning. We serve customers from Guildford, Woking, Godalming, Farnham, and across Surrey. Call 07940 730537 to book a drop-off.
+OnlineFix in Guildford, Surrey is a specialist PlayStation repair shop using professional micro-soldering equipment. We repair PS5 and PS4 consoles. We handle HDMI port replacement, disk drive repair, Blue Light of Death, overheating, and deep cleaning. We serve customers from Guildford, Woking, Godalming, Farnham, and across Surrey. Call 07940 730537 to book a drop-off.
 
 ## Xbox Repair Guildford | HDMI Port & Overheating | OnlineFix™
 
 URL: https://onlinefix.co.uk/xbox-repair.html
 
-Xbox Series X/S & Xbox One repair in Guildford. HDMI port &pound;80, overheating fix & cleaning from &pound;30. Same-day, 90-day warranty, no fix no fee. Call 07940 730537.
+Xbox repair in Guildford. HDMI port: Series X &pound;90, Series S &pound;70. Deep clean: Series X &pound;70, Series S &pound;60. Same-day, 90-day warranty, no fix no fee. Call 07940 730537.
 
 ### Prices
 
-- Xbox HDMI Port Replacement — from £60. Professional micro-soldering HDMI port replacement for Xbox Series X, Series S, and Xbox One consoles with no video output, flickering, or signal loss. Full 4K HDR testing included.
-- Xbox Disk Drive Repair — from £55. Xbox disk drive repair for games not reading, ejecting issues, or grinding noises. Compatible with Xbox Series X, Series S, and Xbox One.
+- Xbox Series X HDMI Port Replacement — £90. Professional micro-soldering HDMI port replacement for Xbox Series X consoles with no video output, flickering, or signal loss. Includes a thermal paste redo and full 4K HDR testing.
+- Xbox Series S HDMI Port Replacement — £70. Professional micro-soldering HDMI port replacement for Xbox Series S consoles with no video output, flickering, or signal loss. Full HDMI output testing included.
+- Xbox Disk Drive Repair — from £60. Xbox disk drive repair for games not reading, ejecting issues, or grinding noises. Compatible with Xbox Series X, Series S, and Xbox One.
 - Xbox Power Supply Repair — from £65. Xbox power supply diagnosis and repair for consoles that won't turn on, random shutdowns, and blinking light issues.
-- Xbox Deep Clean & Thermal Paste — from £30. Full Xbox teardown, deep cleaning, thermal paste replacement with premium compound, and fan service to fix overheating and loud fan noise.
+- Xbox Series X Deep Clean & Thermal Paste — £70. Full Xbox Series X teardown, deep cleaning, thermal paste replacement with premium compound, and fan service to fix overheating and loud fan noise.
+- Xbox Series S Deep Clean & Thermal Paste — £60. Full Xbox Series S teardown, deep cleaning, thermal paste replacement with premium compound, and fan service to fix overheating and loud fan noise.
 
 ### Frequently asked questions
 
 **How much does an Xbox repair cost?**
 
-Xbox repair costs at OnlineFix Guildford depend on the issue. Deep cleaning and thermal paste replacement starts from £30 (Xbox Series X £70), power supply repair from £65, disk drive repair from £55 (Xbox Series X £110), and HDMI port replacement from £60 (Xbox Series X £80). A £20 diagnostic fee applies and is credited towards your repair if you go ahead. All Xbox repairs include a 90-day warranty.
+Xbox repair costs at OnlineFix Guildford depend on the model and issue. HDMI port replacement is £90 on Xbox Series X (including a thermal paste redo) and £70 on Series S. A deep clean with fresh thermal paste is £70 for Series X and £60 for Series S. Disk drive repair starts from £60 and power supply repair from £65. A £20 diagnostic fee applies and is credited towards your repair if you go ahead. All Xbox repairs include a 90-day warranty.
 
 **How much does an Xbox HDMI port replacement cost?**
 
-Xbox HDMI port replacement at OnlineFix Guildford costs from £60, with Xbox Series X at a set price of £80. The Xbox Series X is particularly prone to HDMI port damage. The price includes the replacement port, professional micro-soldering, and full 4K HDR output testing. Most Xbox HDMI repairs are completed within 24-48 hours. All repairs include a 90-day warranty and no fix, no fee policy.
+Xbox HDMI port replacement at OnlineFix Guildford costs £90 for Xbox Series X, including a thermal paste redo while the console is open, and £70 for Xbox Series S. The Xbox Series X is particularly prone to HDMI port damage. The price includes the replacement port, professional micro-soldering, and full 4K HDR output testing. Most Xbox HDMI repairs are completed within 24-48 hours. All repairs include a 90-day warranty and no fix, no fee policy.
 
 **How long does an Xbox repair take?**
 
@@ -203,15 +206,105 @@ Currys offers Xbox repairs through their Team Knowhow service, but they typicall
 
 **How much does CeX charge to fix an Xbox?**
 
-CeX offers console repairs but typically sends them away to third-party repair centres, which can take several weeks. Pricing varies and is not always transparent upfront. At OnlineFix Guildford, Xbox repairs start from £30 for cleaning and thermal service, with transparent pricing provided before any work begins. We repair on-site, same-day where possible, with a 90-day warranty.
+CeX offers console repairs but typically sends them away to third-party repair centres, which can take several weeks. Pricing varies and is not always transparent upfront. At OnlineFix Guildford, an Xbox deep clean and thermal service is £60 for Series S and £70 for Series X, with transparent pricing provided before any work begins. We repair on-site, same-day where possible, with a 90-day warranty.
 
 **Why does my Xbox Series X keep overheating?**
 
-Xbox Series X overheating is commonly caused by dust buildup blocking airflow, dried thermal paste on the processor, or a failing fan. Over time, thermal paste degrades and loses its ability to transfer heat efficiently. At OnlineFix Guildford, we perform a full Xbox teardown, deep clean, thermal paste replacement with premium compound, and fan service. Xbox overheating repair starts from £30 (Xbox Series X £70) with a 90-day warranty.
+Xbox Series X overheating is commonly caused by dust buildup blocking airflow, dried thermal paste on the processor, or a failing fan. Over time, thermal paste degrades and loses its ability to transfer heat efficiently. At OnlineFix Guildford, we perform a full Xbox teardown, deep clean, thermal paste replacement with premium compound, and fan service. Xbox overheating repair is £70 for Series X and £60 for Series S, with a 90-day warranty.
 
 **Where can I get my Xbox repaired in Guildford?**
 
 OnlineFix in Guildford, Surrey is a specialist Xbox repair shop using professional micro-soldering equipment. We handle HDMI port replacement, disk drive repair, power supply faults, overheating, and deep cleaning for Xbox Series X, Series S, and Xbox One. We serve customers from Guildford, Woking, Godalming, Farnham, and across Surrey. Call 07940 730537 to book a drop-off.
+
+## Nintendo Switch Repair Guildford | Joy-Con Drift & Screens | OnlineFix™
+
+URL: https://onlinefix.co.uk/switch-repair.html
+
+Nintendo Switch, OLED & Lite repair in Guildford. Joy-Con drift from &pound;30, charging ports & screens from &pound;60. Same-day, 90-day warranty, no fix no fee. Book online.
+
+### Prices
+
+- Joy-Con Stick Drift Repair — from £30. Analogue stick replacement for Nintendo Switch Joy-Cons and Switch Lite, priced per stick.
+- Nintendo Switch Charging Port Repair — from £60. USB-C charging port replacement and charging chip repair for a Switch that will not charge or will not show a picture when docked.
+- Nintendo Switch Screen Replacement — from £60. Cracked glass, touch screen and display replacement for Nintendo Switch, Switch Lite and Switch OLED.
+- Nintendo Switch Game Card Reader Replacement — from £45. Game card reader replacement for a Switch that no longer reads cartridges.
+- Nintendo Switch Battery Replacement — from £45. Battery replacement for a Switch that drains fast or will not hold charge.
+- Nintendo Switch Fan, Overheating & Power Repair — from £60. Fan clean or replacement, fresh thermal paste and board-level power diagnosis for a Switch that overheats or will not turn on.
+
+### Frequently asked questions
+
+**How much does a Nintendo Switch repair cost?**
+
+Switch repair costs at OnlineFix Guildford depend on the model and fault. Joy-Con stick drift is from £30 per stick, charging port repair from £60, screen replacement from £60 (Switch OLED screens cost more), and fan, overheating or power repairs from £60. A £20 diagnostic fee applies and is credited towards your repair if you go ahead. All Switch repairs include a 90-day warranty.
+
+**Can you fix Joy-Con drift?**
+
+Yes. Joy-Con drift is caused by worn or dirty analogue sticks, so we replace the stick module with a new one and test it before you collect. It costs from £30 per stick and is usually done same-day. We also fix drift on the built-in sticks of the Switch Lite.
+
+**Why won't my Switch charge?**
+
+Usually the USB-C charging port has worn loose or been damaged, or the charging chip on the board has failed — common after using a cheap third-party dock or charger. We replace the port or the chip with professional micro-soldering. Charging repairs start from £60 with a 90-day warranty and a no fix, no fee policy.
+
+**Can you replace a cracked Switch screen?**
+
+Yes, we replace cracked glass, touch screens and displays on the original Switch, Switch Lite and Switch OLED. Screen replacement starts from £60; Switch OLED screens cost more, and we always confirm the price before we start.
+
+**How long does a Switch repair take?**
+
+Most Switch repairs at OnlineFix are completed same-day or within 24-48 hours. Joy-Con stick replacements are usually same-day. Board-level charging and power repairs can take 24-48 hours so we can test them properly. We repair on-site at our Guildford workshop — your Switch is never posted away.
+
+**Should I send my Switch to Nintendo instead?**
+
+If your Switch is still under Nintendo's warranty, it's worth checking with Nintendo first. Out of warranty, Nintendo's repair service means posting the console away and waiting. At OnlineFix in Guildford we repair on-site, usually same-day, with clear prices up front and a 90-day warranty.
+
+**Where can I get my Switch repaired in Guildford?**
+
+OnlineFix in Guildford, Surrey repairs every Nintendo Switch model — Switch, Switch OLED and Switch Lite — plus Joy-Con controllers. We handle stick drift, charging ports, screens, game card readers, batteries and overheating. We serve customers from Guildford, Woking, Godalming, Farnham, and across Surrey. Book a drop-off online or call 07940 730537.
+
+## Steam Deck Repair Guildford | Stick Drift, Screens & SSD | OnlineFix™
+
+URL: https://onlinefix.co.uk/steam-deck-repair.html
+
+Steam Deck LCD & OLED repair in Guildford. Stick drift from &pound;45, charging ports from &pound;70, screens from &pound;90, SSD upgrades. Same-day, 90-day warranty. Book online.
+
+### Prices
+
+- Steam Deck Thumbstick Drift Repair — from £45. Thumbstick module replacement for Steam Deck LCD and OLED, priced per stick.
+- Steam Deck Charging Port Repair — from £70. USB-C charging port replacement and charging fault diagnosis for Steam Deck LCD and OLED.
+- Steam Deck Screen Replacement — from £90. Cracked screen and display replacement for Steam Deck LCD and Steam Deck OLED.
+- Steam Deck Fan Service & Thermal Paste — from £60. Fan clean or replacement and fresh thermal paste for a Steam Deck that runs loud or hot.
+- Steam Deck SSD Upgrade — from £40. Fitting a larger M.2 2230 SSD with a fresh SteamOS install. Labour price; the drive is extra.
+- Steam Deck Battery Replacement — from £80. Battery replacement for a Steam Deck that drains fast or will not hold charge.
+
+### Frequently asked questions
+
+**How much does a Steam Deck repair cost?**
+
+Steam Deck repair costs at OnlineFix Guildford depend on the model and fault. Thumbstick drift is from £45 per stick, charging port repair from £70, screen replacement from £90 (OLED screens cost more), a fan service from £60, and an SSD upgrade from £40 plus the drive. A £20 diagnostic fee applies and is credited towards your repair if you go ahead. All Steam Deck repairs include a 90-day warranty.
+
+**Can you fix Steam Deck stick drift?**
+
+Yes. Stick drift is caused by a worn thumbstick module, so we replace the module with a new one and test it before you collect. It costs from £45 per stick and is usually done same-day.
+
+**Can you upgrade my Steam Deck SSD?**
+
+Yes. We fit a larger M.2 2230 NVMe SSD and install a fresh copy of SteamOS, so your Deck is ready to download your games again. Fitting costs from £40 plus the drive — bring your own or we can supply one.
+
+**Why won't my Steam Deck charge?**
+
+Usually the USB-C charging port has worn loose or been damaged, often from playing while it's plugged in. Less often it's a fault on the board or the battery. We diagnose the exact cause and replace the port with professional micro-soldering. Charging port repairs start from £70 with a 90-day warranty and a no fix, no fee policy.
+
+**Can you replace a cracked Steam Deck screen?**
+
+Yes, we replace screens on both the Steam Deck LCD and Steam Deck OLED. Screen replacement starts from £90; OLED screens cost more, and we always confirm the price before we start.
+
+**How long does a Steam Deck repair take?**
+
+Most Steam Deck repairs at OnlineFix are completed same-day or within 24-48 hours. Thumbstick and fan repairs are usually same-day. If a part has to be ordered in, we'll tell you the timescale before we start. We repair on-site at our Guildford workshop — your Deck is never posted away.
+
+**Where can I get my Steam Deck repaired in Guildford?**
+
+OnlineFix in Guildford, Surrey repairs the Steam Deck LCD and Steam Deck OLED — stick drift, charging ports, screens, fans, batteries and SSD upgrades. We serve customers from Guildford, Woking, Godalming, Farnham, and across Surrey. Book a drop-off online or call 07940 730537.
 
 ## Phone & iPhone Repair Guildford | Express Fix | OnlineFix™
 

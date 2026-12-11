@@ -23,9 +23,11 @@
     };
 
     var SERVICES = [
-        { device: 'PlayStation (PS5, PS4, PS3)', url: 'https://onlinefix.co.uk/playstation-repair.html', prices: 'PS5 HDMI port £80 (PS4 from £60), PS5 disk drive £110, Blue Light of Death from £90, deep clean with thermal paste PS5 £70 / PS4 from £30' },
-        { device: 'Xbox (Series X/S, One)', url: 'https://onlinefix.co.uk/xbox-repair.html', prices: 'Series X HDMI port £80 (Series S/One from £60), disk drive from £55 (Series X £110), power supply from £65, deep clean from £30 (Series X £70)' },
-        { device: 'Nintendo Switch and other consoles', url: 'https://onlinefix.co.uk/console-repair.html', prices: 'HDMI ports from £60, disk drives from £55, overheating/deep clean from £30' },
+        { device: 'PlayStation (PS5, PS4)', url: 'https://onlinefix.co.uk/playstation-repair.html', prices: 'PS5 HDMI port £90 (PS4 from £60), PS5 disk drive from £110, Blue Light of Death from £90, deep clean PS4 £50 (thermal paste) / PS5 £70 (liquid metal)' },
+        { device: 'Xbox (Series X/S, One)', url: 'https://onlinefix.co.uk/xbox-repair.html', prices: 'HDMI port Series X £90 (includes thermal paste redo) / Series S £70, disk drive from £60, power supply from £65, deep clean Series S £60 / Series X £70' },
+        { device: 'Nintendo Switch (Switch, OLED, Lite, Joy-Con)', url: 'https://onlinefix.co.uk/switch-repair.html', prices: 'Joy-Con stick drift from £30, charging port from £60, screen from £60, game card reader from £45, battery from £45' },
+        { device: 'Steam Deck (LCD, OLED)', url: 'https://onlinefix.co.uk/steam-deck-repair.html', prices: 'stick drift from £45, charging port from £70, screen from £90, fan service from £60, SSD upgrade from £40 plus the drive' },
+        { device: 'Other games consoles', url: 'https://onlinefix.co.uk/console-repair.html', prices: 'HDMI ports from £60, disk drives from £55, overheating and loud fan from £60' },
         { device: 'iPhone and other phones (Samsung, Google Pixel)', url: 'https://onlinefix.co.uk/iphone-repair.html', prices: 'screens from £45, batteries from £35, charging ports from £45, water damage from £55' },
         { device: 'MacBook', url: 'https://onlinefix.co.uk/macbook-repair.html', prices: 'logic board repair from £95, screens from £149, batteries from £79, keyboards from £89, water damage from £85' },
         { device: 'Laptop (HP, Lenovo, Dell, ASUS, Acer, MSI and more)', url: 'https://onlinefix.co.uk/laptop-repair.html', prices: 'screens from £60, diagnosis £20, SSD upgrades from £40 plus the drive, virus removal from £35' },
