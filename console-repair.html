@@ -430,6 +430,8 @@
         .page-subtitle{font-family:'Courier New',Courier,monospace;font-size:clamp(0.9rem,2vw,1.1rem);text-transform:uppercase;background:var(--hex-black);color:var(--hex-white);display:inline-block;padding:5px 8px}
         .header-cta-row{display:flex;justify-content:center;flex-wrap:wrap;margin-top:0.5rem}.cta-button{display:inline-flex;align-items:center;justify-content:center;background:var(--gradient-blue);color:var(--hex-white);padding:1rem 2rem;text-decoration:none;font-weight:600;text-transform:uppercase;font-size:0.9rem;border:2px solid var(--hex-black);margin:0.5rem;white-space:nowrap}.cta-secondary{background:transparent;color:var(--hex-black)}.breadcrumbs{font-family:monospace;font-size:0.75rem;text-transform:uppercase;margin-bottom:1.25rem;color:#555;text-align:left}.breadcrumbs a{color:var(--hex-accent);text-decoration:none}.header-jump-links{font-family:monospace;font-size:0.8rem;text-transform:uppercase;margin-top:1rem}.header-jump-links a{color:var(--hex-accent);font-weight:700;text-decoration:none}
         @media(max-width:768px){.navbar{background:var(--hex-white);border-bottom:2px solid var(--hex-black)}.nav-logo{font-size:1.1rem;padding:0 1rem;letter-spacing:-0.5px}.nav-container{justify-content:space-between;height:54px}.mobile-menu-toggle{display:flex;align-items:center;background:transparent;border:none;padding:0 1rem;color:var(--hex-black)}.nav-menu{display:none;flex-direction:column;justify-content:flex-start;position:absolute;top:54px;left:0;right:0;height:calc(100vh - 54px);height:calc(100dvh - 54px);overflow-y:auto;background:var(--hex-white);border-top:2px solid var(--hex-black)}.nav-menu li.nav-cta-item{margin-top:auto}.nav-menu.active{display:flex}.nav-link{flex:1;padding:1.5rem;border-left:none;border-bottom:1px solid #eee;min-height:48px}.nav-cta{flex:1;padding:1.5rem;justify-content:center;border-left:none;min-height:48px}.container{padding:0 12px}.section-title{padding-top:2rem;margin-bottom:0}.page-header-box{padding:1.5rem 1rem;box-shadow:6px 6px 0 var(--hex-black)}.page-title{font-size:clamp(1.8rem,7vw,2.5rem);letter-spacing:-1px}.page-subtitle{font-size:clamp(0.65rem,2.5vw,0.85rem);word-break:break-word;padding:4px 6px}.page-header-content{padding:2.5rem 12px}}
+        /* Phones: title only in the header box (no subtitle strip or guide links), centred */
+        @media(max-width:768px){.page-header .page-header-box{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:150px}.page-header .page-title{margin-bottom:0}.page-header .page-subtitle,.page-header .header-jump-links{display:none}}
         @media(max-width:768px){.header-cta-row{flex-direction:column}.header-cta-row .cta-button{width:100%;margin:0.25rem 0}}
     </style>
     <!-- Deferred stylesheets (non-render-blocking) -->
@@ -502,57 +504,78 @@
             text-transform: uppercase;
         }
 
-        /* Platform tiles are links to each console's own repair page */
-        .console-link {
+        /* Platform tiles: each whole tile is the button to that console's page */
+        .consoles-section {
+            padding-bottom: 3.5rem;
+        }
+
+        .consoles-section .consoles-grid {
+            gap: 20px;
+            border: none;
+        }
+
+        .consoles-section .consoles-grid > .console-link {
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             text-decoration: none;
-            color: var(--hex-black);
+            color: var(--hex-white);
+            background: var(--gradient-blue);
+            border: 2px solid var(--hex-black);
+            box-shadow: 6px 6px 0 var(--hex-black);
+            /* hover/press use `translate`, not `transform`: the fade-in
+               animation holds `transform`, which would block the effect */
+            transition: translate 0.1s, box-shadow 0.1s;
+        }
+
+        .consoles-section .consoles-grid > .console-link::before {
+            content: none;
+        }
+
+        .console-link .console-icon,
+        .console-link .console-name {
+            color: var(--hex-white);
+        }
+
+        .console-link .console-name {
+            font-size: 1rem;
+        }
+
+        .console-arrow {
+            display: inline-block;
+            margin-left: 0.3em;
+            transition: transform 0.1s;
         }
 
         .console-models {
             font-family: monospace;
             font-size: 0.75rem;
+            font-weight: 700;
             text-transform: uppercase;
-            color: #555;
-            margin-top: 0.35rem;
-        }
-
-        .console-btn {
-            margin-top: auto;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--gradient-blue);
             color: var(--hex-white);
-            padding: 0.75rem 1.1rem;
-            border: 2px solid var(--hex-black);
-            box-shadow: 4px 4px 0 var(--hex-black);
-            font-weight: 800;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            white-space: nowrap;
-            transition: all 0.1s;
-        }
-
-        .console-models + .console-btn {
-            margin-top: 1.25rem;
+            margin-top: 0.4rem;
         }
 
         @media (hover: hover) {
-            .console-link:hover {
-                background: var(--hex-concrete);
+            .consoles-section .consoles-grid > .console-link:hover {
+                translate: 3px 3px;
+                box-shadow: 3px 3px 0 var(--hex-black);
             }
 
-            .console-link:hover .console-btn {
-                transform: translate(3px, 3px);
-                box-shadow: 1px 1px 0 var(--hex-black);
+            .console-link:hover .console-arrow {
+                transform: translateX(4px);
             }
         }
 
+        .consoles-section .consoles-grid > .console-link:active {
+            translate: 6px 6px;
+            box-shadow: 0 0 0 var(--hex-black);
+        }
+
         .console-link:focus-visible {
-            outline-offset: -5px;
+            outline: 3px solid var(--hex-black);
+            outline-offset: 3px;
         }
 
         .issues-section {
@@ -1016,15 +1039,18 @@
         .console-models {
                 font-size: 0.65rem;
             }
-        .console-models + .console-btn {
-                margin-top: 0.75rem;
+        .consoles-section {
+                padding-bottom: 2rem;
             }
-        .console-btn {
-                padding: 0.55rem 0.6rem;
-                font-size: 0.68rem;
-                box-shadow: 3px 3px 0 var(--hex-black);
-                white-space: normal;
-                text-align: center;
+        .consoles-section .consoles-grid {
+                gap: 12px;
+            }
+        .consoles-section .consoles-grid > .console-link {
+                box-shadow: 4px 4px 0 var(--hex-black);
+                padding: 1.25rem 0.75rem;
+            }
+        .console-link .console-name {
+                font-size: 0.85rem;
             }
         .issues-grid {
                 display: grid;
@@ -1272,27 +1298,23 @@
                 <div class="consoles-grid">
                     <a class="console-item console-link fade-in" href="playstation-repair.html">
                         <span class="console-icon"><i class="fas fa-gamepad" aria-hidden="true"></i></span>
-                        <span class="console-name">PlayStation</span>
+                        <span class="console-name">PlayStation<span class="console-arrow" aria-hidden="true">&rarr;</span></span>
                         <span class="console-models">PS5 / PS5 Pro / PS4</span>
-                        <span class="console-btn">PlayStation repairs &rarr;</span>
                     </a>
                     <a class="console-item console-link fade-in" href="xbox-repair.html">
                         <span class="console-icon"><i class="fas fa-gamepad" aria-hidden="true"></i></span>
-                        <span class="console-name">Xbox</span>
+                        <span class="console-name">Xbox<span class="console-arrow" aria-hidden="true">&rarr;</span></span>
                         <span class="console-models">Series X / Series S / One</span>
-                        <span class="console-btn">Xbox repairs &rarr;</span>
                     </a>
                     <a class="console-item console-link fade-in" href="switch-repair.html">
                         <span class="console-icon"><i class="fas fa-gamepad" aria-hidden="true"></i></span>
-                        <span class="console-name">Nintendo Switch</span>
+                        <span class="console-name">Nintendo Switch<span class="console-arrow" aria-hidden="true">&rarr;</span></span>
                         <span class="console-models">Switch / OLED / Lite</span>
-                        <span class="console-btn">Switch repairs &rarr;</span>
                     </a>
                     <a class="console-item console-link fade-in" href="steam-deck-repair.html">
                         <span class="console-icon"><i class="fas fa-gamepad" aria-hidden="true"></i></span>
-                        <span class="console-name">Steam Deck</span>
+                        <span class="console-name">Steam Deck<span class="console-arrow" aria-hidden="true">&rarr;</span></span>
                         <span class="console-models">LCD / OLED</span>
-                        <span class="console-btn">Steam Deck repairs &rarr;</span>
                     </a>
                 </div>
             </div>
