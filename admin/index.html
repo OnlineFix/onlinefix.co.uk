@@ -15,6 +15,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script src="/admin/staff-session.js?v=20261209"></script>
     <script src="/admin/qrcode.js?v=20261127" defer></script>
     <script src="/admin/staff-mfa.js?v=20261127" defer></script>
 
@@ -3746,6 +3747,13 @@
                         Logout
                     </a>
                 </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-do-click="signOutEverywhere"
+                        title="Signs out every phone, tablet and computer at once. Use it if a device is lost or something looks wrong.">
+                        <i class="fas fa-user-shield"></i>
+                        Sign out everywhere
+                    </a>
+                </div>
             </nav>
         </aside>
 
@@ -4044,7 +4052,7 @@
         </div>
     </div>
 
-    <script src="/admin/dashboard.js?v=20261205b"></script>
+    <script src="/admin/dashboard.js?v=20261209"></script>
 </body>
 
 </html>

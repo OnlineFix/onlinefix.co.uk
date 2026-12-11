@@ -163,6 +163,7 @@
     var db = firebase.firestore();
     var storage = firebase.storage();
     var auth = firebase.auth();
+    if (window.StaffSession) window.StaffSession.start(auth, db);
 
     // ------------------------------------------------------------------
     // Small helpers

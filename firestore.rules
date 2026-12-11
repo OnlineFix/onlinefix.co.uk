@@ -9,7 +9,7 @@ service cloud.firestore {
     // cannot be gained by signing up. The shop account got it on 28 Sep
     // 2026. Until then an allow-listed, verified email address also counted;
     // that fallback is gone, so a new staff account needs the claim before
-    // it can see anything. Keep this function identical in storage.rules.
+    // it can see anything. Keep these functions in step with storage.rules.
     //
     // Staff must also have signed in with the 6-digit login code (Okta
     // Verify) since 27 Nov 2026. sign_in_second_factor is only in the token
@@ -18,10 +18,40 @@ service cloud.firestore {
     // signs in again with the code. Linking a code (dashboard menu, "Login
     // code") needs no database access, so a new staff account can still set
     // one up.
-    function isAdmin() {
+    //
+    // A sign-in also runs out, since Dec 2026. The browser keeps a
+    // long-lived pass (Firebase's refresh token) that never expires by
+    // itself and carries the "used the code" mark with it, so a copy of it
+    // stolen from a device would open the records with no password and no
+    // code. Two checks close that, both on auth_time, the moment the
+    // password and code were last typed (in seconds; renewing the pass does
+    // not move it):
+    //   1. it must be under 12 hours old, so staff sign in once a day and a
+    //      stolen pass dies the same day;
+    //   2. it must not be older than /staffSecurity/sessions.validAfter,
+    //      which the dashboard's "Sign out everywhere" sets to now. That
+    //      cuts off every device at once; signing in again is a new
+    //      auth_time and passes.
+    // The pages sign themselves out on the same two conditions
+    // (admin/staff-session.js, SESSION_HOURS there must match the 12 here).
+    function hasStaffClaims() {
       return request.auth != null
           && request.auth.token.admin == true
           && request.auth.token.firebase.get('sign_in_second_factor', null) != null;
+    }
+
+    function signedInAtMillis() {
+      return request.auth.token.auth_time * 1000;
+    }
+
+    function signInStillCounts() {
+      return request.time.toMillis() < signedInAtMillis() + 12 * 60 * 60 * 1000
+          && (!exists(/databases/$(database)/documents/staffSecurity/sessions)
+              || get(/databases/$(database)/documents/staffSecurity/sessions).data.validAfter.toMillis() <= signedInAtMillis());
+    }
+
+    function isAdmin() {
+      return hasStaffClaims() && signInStillCounts();
     }
 
     match /repairs/{repairDoc} {
@@ -114,6 +144,22 @@ service cloud.firestore {
     // function. Visitors cannot queue mail of any kind.
     match /mail/{mailId} {
       allow read, write: if isAdmin();
+    }
+
+    // "Sign out everywhere": one document holding the moment before which
+    // every staff sign-in stops counting (see isAdmin above).
+    //
+    // Staff may only set it to right now (request.time, i.e. a server
+    // timestamp). So it can move forward, never back and never into the
+    // future, and it cannot be deleted: someone holding a stolen sign-in
+    // can lock everyone out, themselves included, but cannot undo a
+    // lock-out. Reading needs the staff claims but not a sign-in that
+    // still counts, so a device being cut off can see why and say so.
+    match /staffSecurity/sessions {
+      allow get: if hasStaffClaims();
+      allow create, update: if isAdmin()
+                            && request.resource.data.keys().hasOnly(['validAfter'])
+                            && request.resource.data.validAfter == request.time;
     }
 
     // Block everything else. That includes /bookingLimits, the
