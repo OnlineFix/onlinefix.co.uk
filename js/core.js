@@ -209,7 +209,9 @@ if (window.matchMedia('(max-width: 767px)').matches) {
 document.addEventListener('touchstart', function () {}, { passive: true });
 
 // Floating accent dots inside the homepage hero and the grid-background
-// page headers. Every December the homepage hero gets falling snowflakes
+// page headers. Any other element can opt in with data-float-dots="0.2":
+// the number is the chance of a dot on each tick, so small elements (the
+// console page's platform buttons) get a lighter sprinkle. Every December the homepage hero gets falling snowflakes
 // instead (styled next to the dots in core.css); the dots come back in
 // January. Deferred until idle so spawning never competes with LCP;
 // skipped entirely under prefers-reduced-motion.
@@ -261,6 +263,8 @@ document.addEventListener('touchstart', function () {}, { passive: true });
 
     function spawn() {
         targets.forEach(function (target) {
+            var rate = parseFloat(target.getAttribute('data-float-dots'));
+            if (rate && Math.random() > rate) return;
             if (isDecember && target.classList.contains('hero')) spawnSnowflake(target);
             else spawnDot(target);
         });
@@ -274,7 +278,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     }
 
     function init() {
-        targets = [].slice.call(document.querySelectorAll('.hero, .page-header'));
+        targets = [].slice.call(document.querySelectorAll('.hero, .page-header, [data-float-dots]'));
         if (!targets.length) return;
         start();
         document.addEventListener('visibilitychange', function () {
