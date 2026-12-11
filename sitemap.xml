@@ -89,6 +89,22 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- Nintendo Switch Repair landing page - Long-tail SEO page -->
+  <url>
+    <loc>https://onlinefix.co.uk/switch-repair.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Steam Deck Repair landing page - Long-tail SEO page -->
+  <url>
+    <loc>https://onlinefix.co.uk/steam-deck-repair.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Online booking page - High priority, where customers book a drop-off -->
   <url>
     <loc>https://onlinefix.co.uk/book/</loc>

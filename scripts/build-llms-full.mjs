@@ -22,6 +22,8 @@ const PAGES = [
     'console-repair.html',
     'playstation-repair.html',
     'xbox-repair.html',
+    'switch-repair.html',
+    'steam-deck-repair.html',
     'iphone-repair.html',
     'macbook-repair.html',
     'laptop-repair.html',
