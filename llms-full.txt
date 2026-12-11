@@ -90,7 +90,7 @@ PS5, Xbox, Switch & Steam Deck repair in Guildford. HDMI ports from £60, overhe
 - Disk Drive Repair & Replacement — from £55. Console disk drive repair for games not reading, ejecting issues, or grinding noises on PS5, PS4 and Xbox consoles
 - Power Supply & Blue Light of Death Repair — from £35. Console power supply diagnosis and repair for consoles that won't turn on, Blue Light of Death, random shutdowns, or blinking light issues.
 - Overheating & Thermal Repair — from £60. Deep cleaning, thermal paste replacement and fan repair for overheating PlayStation, Xbox, Nintendo Switch and Steam Deck consoles
-- Joystick Drift & Controller Repair — from £30. Analogue stick replacement for Nintendo Switch Joy-Cons and Steam Deck thumbsticks, plus PS5 DualSense and Xbox controller repair
+- Steam Deck Stick Drift Repair — from £45. Thumbstick module replacement for Steam Deck LCD and OLED, priced per stick
 - Handheld Console Screen & Charging Port Repair — from £60. Cracked screen replacement and USB-C charging port repair for Nintendo Switch, Switch OLED, Switch Lite and Steam Deck
 
 ### Frequently asked questions
@@ -216,18 +216,17 @@ Xbox Series X overheating is commonly caused by dust buildup blocking airflow, d
 
 OnlineFix in Guildford, Surrey is a specialist Xbox repair shop using professional micro-soldering equipment. We handle HDMI port replacement, disk drive repair, power supply faults, overheating, and deep cleaning for Xbox Series X, Series S, and Xbox One. We serve customers from Guildford, Woking, Godalming, Farnham, and across Surrey. Call 07940 730537 to book a drop-off.
 
-## Nintendo Switch Repair Guildford | Joy-Con Drift & Screens | OnlineFix™
+## Nintendo Switch Repair Guildford | Charging Port & Screens | OnlineFix™
 
 URL: https://onlinefix.co.uk/switch-repair.html
 
-Nintendo Switch, OLED & Lite repair in Guildford. Joy-Con drift from &pound;30, charging ports & screens from &pound;60. Same-day, 90-day warranty, no fix no fee. Book online.
+Nintendo Switch, OLED & Lite repair in Guildford. SD card & game card readers from &pound;55, charging ports & screens from &pound;60. Same-day, 90-day warranty, no fix no fee.
 
 ### Prices
 
-- Joy-Con Stick Drift Repair — from £30. Analogue stick replacement for Nintendo Switch Joy-Cons and Switch Lite, priced per stick.
 - Nintendo Switch Charging Port Repair — from £60. USB-C charging port replacement and charging chip repair for a Switch that will not charge or will not show a picture when docked.
 - Nintendo Switch Screen Replacement — from £60. Cracked glass, touch screen and display replacement for Nintendo Switch, Switch Lite and Switch OLED.
-- Nintendo Switch Game Card Reader Replacement — from £45. Game card reader replacement for a Switch that no longer reads cartridges.
+- Nintendo Switch SD Card & Game Card Reader Repair — from £55. Game card reader and microSD card slot repair or replacement for a Switch that no longer reads cartridges or SD cards.
 - Nintendo Switch Battery Replacement — from £45. Battery replacement for a Switch that drains fast or will not hold charge.
 - Nintendo Switch Fan, Overheating & Power Repair — from £60. Fan clean or replacement, fresh thermal paste and board-level power diagnosis for a Switch that overheats or will not turn on.
 
@@ -235,11 +234,11 @@ Nintendo Switch, OLED & Lite repair in Guildford. Joy-Con drift from &pound;30, 
 
 **How much does a Nintendo Switch repair cost?**
 
-Switch repair costs at OnlineFix Guildford depend on the model and fault. Joy-Con stick drift is from £30 per stick, charging port repair from £60, screen replacement from £60 (Switch OLED screens cost more), and fan, overheating or power repairs from £60. A £20 diagnostic fee applies and is credited towards your repair if you go ahead. All Switch repairs include a 90-day warranty.
+Switch repair costs at OnlineFix Guildford depend on the model and fault. SD card and game card reader repair is from £55, charging port repair from £60, screen replacement from £60 (Switch OLED screens cost more), and fan, overheating or power repairs from £60. A £20 diagnostic fee applies and is credited towards your repair if you go ahead. All Switch repairs include a 90-day warranty.
 
-**Can you fix Joy-Con drift?**
+**Why won't my Switch read game cards or my SD card?**
 
-Yes. Joy-Con drift is caused by worn or dirty analogue sticks, so we replace the stick module with a new one and test it before you collect. It costs from £30 per stick and is usually done same-day. We also fix drift on the built-in sticks of the Switch Lite.
+Usually the game card reader or the microSD card slot is worn, dirty or has a bent pin, so the Switch can't make contact with the card. We test the slot with known-good cards, then clean or replace the reader or the slot. SD card and game card reader repairs start from £55 and are usually done same-day.
 
 **Why won't my Switch charge?**
 
@@ -251,7 +250,7 @@ Yes, we replace cracked glass, touch screens and displays on the original Switch
 
 **How long does a Switch repair take?**
 
-Most Switch repairs at OnlineFix are completed same-day or within 24-48 hours. Joy-Con stick replacements are usually same-day. Board-level charging and power repairs can take 24-48 hours so we can test them properly. We repair on-site at our Guildford workshop — your Switch is never posted away.
+Most Switch repairs at OnlineFix are completed same-day or within 24-48 hours. Game card reader and screen replacements are usually same-day. Board-level charging and power repairs can take 24-48 hours so we can test them properly. We repair on-site at our Guildford workshop — your Switch is never posted away.
 
 **Should I send my Switch to Nintendo instead?**
 
@@ -259,7 +258,7 @@ If your Switch is still under Nintendo's warranty, it's worth checking with Nint
 
 **Where can I get my Switch repaired in Guildford?**
 
-OnlineFix in Guildford, Surrey repairs every Nintendo Switch model — Switch, Switch OLED and Switch Lite — plus Joy-Con controllers. We handle stick drift, charging ports, screens, game card readers, batteries and overheating. We serve customers from Guildford, Woking, Godalming, Farnham, and across Surrey. Book a drop-off online or call 07940 730537.
+OnlineFix in Guildford, Surrey repairs every Nintendo Switch model — Switch, Switch OLED and Switch Lite. We handle charging ports, screens, SD card and game card readers, batteries and overheating. We serve customers from Guildford, Woking, Godalming, Farnham, and across Surrey. Book a drop-off online or call 07940 730537.
 
 ## Steam Deck Repair Guildford | Stick Drift, Screens & SSD | OnlineFix™
 
