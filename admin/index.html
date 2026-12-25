@@ -2171,12 +2171,18 @@
             padding-top: 0.5rem;
         }
 
+        /* .bar's height is a percentage of this column's inner height, so the
+           column needs a height of its own. The number and the month sit in
+           the padding (their margins cancel their own height). */
         .bar-group {
             flex: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 4px;
+            justify-content: flex-end;
+            height: 100%;
+            padding: 1.25rem 0;
+            box-sizing: border-box;
             min-width: 0;
         }
 
@@ -2186,6 +2192,7 @@
             border-radius: 4px 4px 0 0;
             transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1);
             min-height: 2px;
+            flex-shrink: 0;
             position: relative;
         }
 
@@ -2194,6 +2201,9 @@
         }
 
         .bar-label {
+            flex-shrink: 0;
+            line-height: 1rem;
+            margin: 0.25rem 0 -1.25rem;
             font-size: 0.65rem;
             color: var(--text-dark);
             text-align: center;
@@ -2204,6 +2214,9 @@
         }
 
         .bar-value {
+            flex-shrink: 0;
+            line-height: 1rem;
+            margin: -1.25rem 0 0.25rem;
             font-size: 0.7rem;
             color: var(--text-muted);
             font-weight: 600;
