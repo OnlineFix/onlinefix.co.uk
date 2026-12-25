@@ -19,6 +19,10 @@
 # data-do-click="..." (see ACTIONS there) instead of onclick="". In
 # Cloudflare the staff tools have a second Transform Rule after the first
 # one, matching those paths; here it is the blocks below.
+# Every page also has its own policy in a <meta> tag, and a script must pass
+# both. The booking, tracking and staff pages list only the folders they load
+# scripts from (such as https://www.gstatic.com/firebasejs/), not whole
+# hosts. A new outside script on one of them needs adding to its <meta> too.
 # (style-src keeps 'unsafe-inline' everywhere: style="" attributes are
 # common and far less dangerous.)
 
